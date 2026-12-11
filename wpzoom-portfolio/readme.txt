@@ -4,8 +4,8 @@ Donate link:       http://paypal.me/wpzm/10usd
 Author URI:        https://www.wpzoom.com/
 Requires at least: 6.5
 Requires PHP:      7.4
-Tested up to:      7.1
-Stable tag:        1.4.38
+Tested up to:      7.2
+Stable tag:        1.4.39
 License:           GNU General Public License v2
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html
 Tags:              portfolio, gallery, projects, image gallery, video portfolio
@@ -106,6 +106,10 @@ Full control over colors - customize overlay colors, text colors, and hover effe
 
 Get priority support from our team when you need help with your portfolio.
 
+= Works with AI =
+
+Connect Claude, ChatGPT or another AI assistant to your site with the free [WPZOOM AI Connect](https://wordpress.org/plugins/wpzoom-ai-connect/) plugin, then ask it to add a new project with your photos, or to list your drafts and sort projects into categories. WPZOOM Portfolio registers its own abilities, so any MCP connector that supports the WordPress Abilities API can use them.
+
 **Love WPZOOM Portfolio?** Help other WordPress users discover this plugin by [leaving a 5-star review](https://wordpress.org/support/plugin/wpzoom-portfolio/reviews/#new-post).
 
 ### Recommended Themes
@@ -172,6 +176,10 @@ Yes! View the full [Plugin Documentation](https://www.wpzoom.com/documentation/w
 
 
 == Changelog ==
+
+= 1.4.39 =
+* New: "AI" tab in Settings with example prompts and one-click setup of WPZOOM AI Connect
+* Fixed: two lightboxes opening on items added with Load More on Elementor pages
 
 = 1.4.38 =
 * New: on the Portfolio items list, a tip shows how to add portfolio items by chatting with Claude or ChatGPT through the free WPZOOM AI Connect plugin, with one button to install, activate or open it. Hide it once and it stays hidden for you. Shown on WordPress 6.9 and newer

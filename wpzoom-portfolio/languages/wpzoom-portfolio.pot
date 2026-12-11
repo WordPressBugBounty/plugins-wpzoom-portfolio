@@ -1,59 +1,414 @@
-#, fuzzy
+# Copyright (C) 2026 WPZOOM
+# This file is distributed under the GPL2+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Portfolio Posts\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-13 12:32+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Project-Id-Version: WPZOOM Portfolio Lite 1.4.39\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpzoom-portfolio\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: \n"
-"Language: \n"
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.5.7; wp-5.9.1-alpha-52643\n"
-"X-Domain: portfolio-posts"
+"POT-Creation-Date: 2026-12-10T18:09:21+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: wpzoom-portfolio\n"
 
-#: classes/featured-posts/class-wpzoom-portfolio-featured-posts.php:360
+#. Plugin Name of the plugin
+#: wpzoom-portfolio.php
+msgid "WPZOOM Portfolio Lite"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: wpzoom-portfolio.php
+msgid "https://www.wpzoom.com/plugins/portfolio-pro/"
+msgstr ""
+
+#. Description of the plugin
+#: wpzoom-portfolio.php
+msgid "The ultimate solution for creatives, designers, photographers, and businesses looking to showcase their work in an elegant, professional, and fully customizable way."
+msgstr ""
+
+#. Author of the plugin
+#: wpzoom-portfolio.php
+#: classes/class-wpzoom-portfolio-abilities.php:39
+msgid "WPZOOM"
+msgstr ""
+
+#. Author URI of the plugin
+#: wpzoom-portfolio.php
+msgid "https://www.wpzoom.com"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.php:186
+msgid "No portfolio projects found."
+msgstr ""
+
+#. translators: %s: project title.
+#: build/blocks/portfolio-index/index.php:248
 #, php-format
-msgid "%s ago"
+msgid "Play %s"
 msgstr ""
 
-#: classes/class-wpzoom-portfolio-custom-posts.php:199
-msgid "&larr; Back to Categories"
+#: build/blocks/portfolio-index/index.php:256
+msgid "Director"
 msgstr ""
 
-#: classes/class-wpzoom-portfolio-metaboxes-upsell.php:97
-msgid "(YouTube and Vimeo only)"
+#: build/blocks/portfolio-index/index.php:259
+msgid "Client"
 msgstr ""
 
-#: classes/featured-posts/class-wpzoom-portfolio-featured-posts.php:425
+#: build/blocks/portfolio/index.php:439
+msgid "Thumbnail"
+msgstr ""
+
+#: build/blocks/portfolio/index.php:525
+#: build/blocks/portfolio/index.php:1005
+#: build/blocks/portfolio/index.php:1226
+#: templates/taxonomy-portfolio.php:29
+msgid "Read More"
+msgstr ""
+
+#: build/blocks/portfolio/index.php:574
+msgid "View All"
+msgstr ""
+
+#: build/blocks/portfolio/index.php:629
+msgid "Show more portfolio items"
+msgstr ""
+
+#: build/blocks/portfolio/index.php:629
+msgid "Load More..."
+msgstr ""
+
+#: build/blocks/portfolio/index.php:647
+msgid "No portfolio items."
+msgstr ""
+
+#: build/blocks/portfolio/index.php:1191
 #, php-format
-msgid ""
-"<p>You can change the number of the posts in <a href=\"%s\">Theme Options</a>"
-".</p>"
+msgid "Posts by %s"
 msgstr ""
 
-#: classes/featured-posts/class-wpzoom-portfolio-featured-posts.php:424
-msgid "<p>Your slideshow is limited to show %d posts.</p>"
+#: build/blocks/portfolio/index.php:1194
+msgctxt "before the portfolio item author name"
+msgid "by"
+msgstr ""
+
+#: build/blocks/portfolio/index.php:1203
+#, php-format
+msgid "Posted on %s"
+msgstr ""
+
+#: build/blocks/portfolio/index.php:1206
+msgctxt "before the portfolio item date"
+msgid "on"
+msgstr ""
+
+#: build/blocks/portfolio/index.php:1227
+msgid "Continue reading this post..."
+msgstr ""
+
+#: build/blocks/portfolio/index.php:1446
+#: build/blocks/portfolio/index.php:1475
+#: build/blocks/portfolio-index/index.js:37
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio-index/index.js:37
+#: src/blocks/portfolio/index.js:142
+#: src/blocks/portfolio/index.js:145
+msgid "All"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-abilities.php:40
+msgid "Read and change content and settings of WPZOOM themes and plugins."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-abilities.php:72
+msgid "Portfolio items are not available on this site."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-abilities.php:103
+msgid "Portfolio item ID, from wpzoom-portfolio/list-items."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-abilities.php:107
+msgid "A category ID, slug or name, from wpzoom-portfolio/list-categories."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-abilities.php:113
+msgid "List portfolio items"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-abilities.php:114
+msgid "Lists portfolio items (projects) with ID, title, status, date, categories, order, whether they have a featured image, and links. Filter by \"category\", \"status\" and \"search\". Use the IDs with wpzoom-portfolio/get-item."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-abilities.php:127
+msgid "Only items whose title or text contains this."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-abilities.php:164
+msgid "List portfolio categories"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-abilities.php:165
+msgid "All portfolio categories with ID, name, slug, parent, description and number of items."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-abilities.php:197
+msgid "Get a portfolio item"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-abilities.php:198
+msgid "One portfolio item in full: title, status, excerpt, content, categories, featured image, video, order and links."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-abilities.php:216
+msgid "Set portfolio item categories"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-abilities.php:217
+msgid "Changes the categories of a portfolio item. \"mode\": replace (default) sets exactly these categories, add keeps the current ones, remove takes these off. Categories are IDs, slugs or names; with create_missing true, names that do not exist yet become new categories. Returns the categories before and after. Works only when the site owner turned on \"Let AI change portfolio items\" in Portfolio > Settings > AI. Live immediately, so confirm with the user first."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-abilities.php:236
+msgid "Create categories that do not exist yet (needs the right to manage categories)."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-abilities.php:248
+msgid "Changing portfolio items is turned off. The site owner can allow it in WordPress under Portfolio > Settings > AI, \"Let AI change portfolio items\"."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-abilities.php:339
+msgid "No portfolio category matches \"category\". See wpzoom-portfolio/list-categories."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-abilities.php:400
+#: classes/class-wpzoom-portfolio-abilities.php:430
+msgid "Portfolio item not found."
+msgstr ""
+
+#. translators: %s: category names, comma-separated
+#: classes/class-wpzoom-portfolio-abilities.php:459
+#, php-format
+msgid "These categories do not exist: %s. Send create_missing true to create them, or use wpzoom-portfolio/list-categories."
+msgstr ""
+
+#. translators: %s: category names, comma-separated
+#: classes/class-wpzoom-portfolio-abilities.php:463
+#, php-format
+msgid "These categories do not exist and you are not allowed to create categories: %s."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-abilities.php:475
+msgid "Send at least one category."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-admin-menu.php:51
+#: classes/class-wpzoom-portfolio-admin-menu.php:97
+msgid "Settings"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-admin-menu.php:61
+#: classes/class-wpzoom-portfolio-admin-menu.php:154
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:616
+msgid "PRO"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-admin-menu.php:76
+msgid "UPGRADE &rarr;"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-admin-menu.php:88
+msgid "WPZOOM Portfolio Settings Page"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-admin-menu.php:111
+#: classes/class-wpzoom-portfolio-admin-menu.php:112
+#: classes/class-wpzoom-portfolio-admin-menu.php:146
+msgid "Photo Proofing"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-admin-menu.php:132
+msgid "Create a gallery"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-admin-menu.php:133
+msgid "Upload your photos and publish a private proofing gallery in just a few seconds."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-admin-menu.php:136
+msgid "Share the secret link"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-admin-menu.php:137
+msgid "Send your client a unique, unguessable link — no account or login required on their end."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-admin-menu.php:140
+msgid "Get their approval"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-admin-menu.php:141
+msgid "Your client marks their favorites and approves. You get an instant email with the final selection."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-admin-menu.php:153
+msgid "Unlock Photo Proofing with WPZOOM Portfolio PRO"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-admin-menu.php:157
+msgid "Create private proofing galleries, share them with clients through a secret link, and collect their photo selections for approval — all from your WordPress dashboard."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-admin-menu.php:160
+#: build/blocks/portfolio/index.js:1
+#: build/index.js:1
+#: src/blocks/portfolio/index.js:667
+msgid "Upgrade to PRO"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-admin-menu.php:165
+msgid "Photo Proofing preview"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai-tip.php:64
+msgid "Add portfolio items by chatting with AI."
+msgstr ""
+
+#. translators: %s: an example request, in quotes
+#: classes/class-wpzoom-portfolio-ai-tip.php:68
+#, php-format
+msgid "With our free WPZOOM AI Connect plugin, ask Claude or ChatGPT something like %s and it writes the item, with your photos, for you."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai-tip.php:69
+msgid "\"Add a portfolio item for my latest project\""
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai-tip.php:75
+msgid "Learn more"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai-tip.php:76
+msgid "Hide"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai.php:45
+msgid "Install AI Connect"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai.php:46
+msgid "Activate AI Connect"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai.php:47
+msgid "Connect your AI"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai.php:48
+msgid "Installing AI Connect…"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai.php:49
+msgid "Activating…"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai.php:50
+msgid "Done. Opening AI Connect…"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai.php:51
+msgid "That did not work:"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai.php:52
+msgid "Install it from WordPress instead"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai.php:53
+msgid "WPZOOM AI Connect needs WordPress 6.9 or newer."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai.php:54
+msgid "You are not allowed to install plugins on this site."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai.php:55
+msgid "You are not allowed to activate plugins on this site."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai.php:56
+msgid "WordPress could not write the plugin files here."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai.php:57
+msgid "Works with"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai.php:58
+msgid "Learn more about AI Connect"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai.php:59
+msgid "AI features need WordPress 6.9 or newer."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai.php:101
+msgid "AI"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai.php:113
+msgid "Let AI change portfolio items"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai.php:118
+msgid "Allow AI assistants to change the categories of your portfolio items."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai.php:142
+msgid "Manage your portfolio with AI"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai.php:143
+msgid "Connect Claude or ChatGPT to this site with the free WPZOOM AI Connect plugin, then ask in plain words. It asks you before it changes anything."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai.php:145
+msgid "Add a portfolio project called Riverside House with this photo, in the Architecture category."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai.php:146
+msgid "Which of my portfolio projects are still drafts? List them with their categories."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-ai.php:147
+msgid "Move the Riverside House and Lakeside Cabin projects into a new Residential category."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-assets-manager.php:118
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:257
+msgid "Loading..."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:109
+msgid "Oops, Classic Editor Detected!"
 msgstr ""
 
 #: classes/class-wpzoom-portfolio-custom-posts.php:111
 #, php-format
-msgid ""
-"<strong>WPZOOM Portfolio</strong> is not compatible with the <strong>Classic "
-"Editor</strong>. <br/>Please disable the <strong>Classic Editor</strong> or "
-"go to <a href=\"%s\" target=\"_blank\">Settings → Writing</a> and change the "
-"default editor to Block editor. <br/>For more information, please check this "
-"tutorial: <a href=\"%s\" target=\"_blank\">How to Create a Portfolio "
-"Section</a></p><p><a href=\"%s\" class=\"button\" target=\"_blank\">Go to "
-"Settings → Writing</a>"
+msgid "<strong>WPZOOM Portfolio</strong> is not compatible with the <strong>Classic Editor</strong>. <br/>Please disable the <strong>Classic Editor</strong> or go to <a href=\"%s\" target=\"_blank\">Settings → Writing</a> and change the default editor to Block editor. <br/>For more information, please check this tutorial: <a href=\"%s\" target=\"_blank\">How to Create a Portfolio Section</a></p><p><a href=\"%s\" class=\"button\" target=\"_blank\">Go to Settings → Writing</a>"
 msgstr ""
 
 #: classes/class-wpzoom-portfolio-custom-posts.php:135
 msgid "A portfolio type for featuring items in your portfolio."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:139
+msgctxt "portfolio_item"
+msgid "Add New"
 msgstr ""
 
 #: classes/class-wpzoom-portfolio-custom-posts.php:140
@@ -61,283 +416,49 @@ msgstr ""
 msgid "Add New"
 msgstr ""
 
-#: classes/class-wpzoom-portfolio-custom-posts.php:196
-msgid "Add New Category"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:156
-msgctxt "Add New on Toolbar"
-msgid "Portfolio Post"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:306
-msgid "Add New Portfolio Layout"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:197
-msgid "Add or remove categories"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:154
-msgctxt "Admin Menu text"
-msgid "Portfolio"
-msgstr ""
-
-#: build/blocks/portfolio/index.php:1075 build/blocks/portfolio/index.php:1104
-msgid "All"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:198
-msgid "All Categories"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:381
-msgid "Amount of Columns"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:204
-msgctxt "categories"
-msgid "Most Used"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:192
-msgid "Categories for portfolio items."
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:202
-msgid "Categories list"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:203
-msgid "Categories list navigation"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:200
-msgid "Choose from the most used categories"
-msgstr ""
-
-#: classes/featured-posts/class-wpzoom-portfolio-featured-posts.php:247
-msgid ""
-"Click on this button if you want to reset the default order of the items"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:402
-msgid "Colors"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:356
-#: classes/class-wpzoom-portfolio-settings-page.php:376
-msgid "Columns"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:388
-msgid "Columns Gap"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:248
-msgid "Coming Soon"
-msgstr ""
-
-#: build/blocks/portfolio/index.php:1015
-msgid "Continue reading this post..."
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:438
-msgid "Date"
-msgstr ""
-
-#: wpzoom-portfolio.php:391
-msgid "Different sized featured images"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:201
-msgid "Edit Category"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:308
-msgid "Edit Portfolio Layout"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:144
-msgid "Edit Portfolio Post"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:533
-msgid "Enable lightbox"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:313
-msgid "Expand the portfolio block settings on initial load"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:430
-msgid "Fields"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:262
-msgid "General"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:773
-msgid "General configurations for portfolio plugin"
-msgstr ""
-
-#. Author URI of the plugin
-msgid "https://www.wpzoom.com"
-msgstr ""
-
-#. URI of the plugin
-msgid "https://www.wpzoom.com/plugins/portfolio-pro/"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-metaboxes-upsell.php:96
-msgid "Insert Video URL"
-msgstr ""
-
-#: classes/featured-posts/class-wpzoom-portfolio-featured-posts.php:417
-msgid "Items reordered"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:348
-msgid "Layout"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:522
-msgid "Lightbox"
-msgstr ""
-
-#: build/blocks/portfolio/index.php:510
-msgid "Load More..."
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-assets-manager.php:100
-msgid "Loading..."
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:358
-msgid "Masonry"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:302
-msgid "Miscellaneous"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:206
-msgid "New Category Name"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:157
-msgid "New Portfolio Post"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:207
-msgid "No categories"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:208
-msgid "No categories found."
-msgstr ""
-
-#: build/blocks/portfolio/index.php:528
-msgid "No portfolio items."
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:159
-msgid "No portfolio posts found in Trash."
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:158
-msgid "No portfolio posts found."
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:311
-msgid "Not Found"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:312
-msgid "Not found in Trash"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:364
-msgid "Number of posts"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:369
-msgid "Number of posts per page"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:109
-msgid "Oops, Classic Editor Detected!"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:528
-msgid "Open Portfolio Items in a Lightbox"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:357
-msgid "Overlay"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:146
-msgctxt ""
-"Overrides the \"Insert into post\" phrase (used when inserting media into a "
-"post). Added in 4.4"
-msgid "Insert into portfolio item"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:163
-msgctxt ""
-"Overrides the \"Uploaded to this post\" phrase (used when viewing media "
-"attached to a post). Added in 4.4"
-msgid "Uploaded to this portfolio item"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:209
-msgid "Parent Category"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:210
-msgid "Parent Category:"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:303
-msgid "Parent Portfolio Item"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:160
-msgid "Parent Portfolio Items:"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:211
-msgid "Popular Categories"
-msgstr ""
-
 #: classes/class-wpzoom-portfolio-custom-posts.php:141
 msgid "Portfolio Items"
 msgstr ""
 
-#: classes/class-wpzoom-portfolio-settings-page.php:353
-msgid "Portfolio Layout"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:436
-msgid "Portfolio Layout Title"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:304
-msgid "Portfolio Layouts"
+#: classes/class-wpzoom-portfolio-custom-posts.php:142
+msgctxt "The post type archive label used in nav menus. Default \"Post Archives\". Added in 4.4"
+msgid "Portfolio Archives"
 msgstr ""
 
 #: classes/class-wpzoom-portfolio-custom-posts.php:143
 msgid "Portfolio Post Attributes"
 msgstr ""
 
-#: classes/class-wpzoom-portfolio-custom-posts.php:150
-msgid "Portfolio Post published privately."
+#: classes/class-wpzoom-portfolio-custom-posts.php:144
+msgid "Edit Portfolio Post"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:145
+msgctxt "Screen reader text for the filter links heading on the post type listing screen. Default \"Filter posts list\". Added in 4.4"
+msgid "Filter portfolio items list"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:146
+msgctxt "Overrides the \"Insert into post\" phrase (used when inserting media into a post). Added in 4.4"
+msgid "Insert into portfolio item"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:147
+msgctxt "Screen reader text for the items list heading on the post type listing screen. Default \"Posts list\". Added in 4.4"
+msgid "Portfolio Items list"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:148
+msgctxt "Screen reader text for the pagination heading on the post type listing screen. Default \"Posts list navigation\". Added in 4.4"
+msgid "Portfolio Items list navigation"
 msgstr ""
 
 #: classes/class-wpzoom-portfolio-custom-posts.php:149
 msgid "Portfolio Post published."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:150
+msgid "Portfolio Post published privately."
 msgstr ""
 
 #: classes/class-wpzoom-portfolio-custom-posts.php:151
@@ -352,18 +473,152 @@ msgstr ""
 msgid "Portfolio Post updated."
 msgstr ""
 
-#: classes/class-wpzoom-portfolio-settings-page.php:268
-msgid "Portfolio Settings"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:139
-msgctxt "portfolio_item"
-msgid "Add New"
+#: classes/class-wpzoom-portfolio-custom-posts.php:154
+msgctxt "Admin Menu text"
+msgid "Portfolio"
 msgstr ""
 
 #: classes/class-wpzoom-portfolio-custom-posts.php:155
 msgctxt "Post type general name"
 msgid "Portfolio"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:156
+msgctxt "Add New on Toolbar"
+msgid "Portfolio Post"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:157
+msgid "New Portfolio Post"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:158
+msgid "No portfolio posts found."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:159
+msgid "No portfolio posts found in Trash."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:160
+msgid "Parent Portfolio Items:"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:161
+msgid "Search Portfolio Posts"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:162
+msgctxt "Post type singular name"
+msgid "Portfolio Post"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:163
+msgctxt "Overrides the \"Uploaded to this post\" phrase (used when viewing media attached to a post). Added in 4.4"
+msgid "Uploaded to this portfolio item"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:164
+msgid "View Portfolio Post"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:165
+msgid "View Portfolio Posts"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:192
+msgid "Categories for portfolio items."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:196
+msgid "Add New Category"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:197
+msgid "Add or remove categories"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:198
+msgid "All Categories"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:199
+msgid "&larr; Back to Categories"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:200
+msgid "Choose from the most used categories"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:201
+msgid "Edit Category"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:202
+msgid "Categories list"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:203
+msgid "Categories list navigation"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:204
+msgctxt "categories"
+msgid "Most Used"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:205
+msgctxt "taxonomy general name"
+msgid "Categories"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:206
+msgid "New Category Name"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:207
+msgid "No categories"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:208
+msgid "No categories found."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:209
+msgid "Parent Category"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:210
+msgid "Parent Category:"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:211
+msgid "Popular Categories"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:212
+msgid "Search Categories"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:213
+msgid "Separate categories with commas"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:214
+msgctxt "taxonomy singular name"
+msgid "Category"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:215
+msgid "Update Category"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:216
+msgid "View Category"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:286
+msgid "Uncategorized"
 msgstr ""
 
 #: classes/class-wpzoom-portfolio-custom-posts.php:300
@@ -377,105 +632,70 @@ msgctxt "Post Type Singular Name"
 msgid "Portfolio Layout"
 msgstr ""
 
-#: classes/class-wpzoom-portfolio-custom-posts.php:162
-msgctxt "Post type singular name"
-msgid "Portfolio Post"
+#: classes/class-wpzoom-portfolio-custom-posts.php:303
+msgid "Parent Portfolio Item"
 msgstr ""
 
-#: build/blocks/portfolio/index.php:991
-#, php-format
-msgid "Posted on %s"
+#: classes/class-wpzoom-portfolio-custom-posts.php:304
+#: build/blocks/portfolio-layouts/index.js:12
+#: src/blocks/portfolio-layouts/index.js:74
+msgid "Portfolio Layouts"
 msgstr ""
 
-#: build/blocks/portfolio/index.php:979
-#, php-format
-msgid "Posts by %s"
+#: classes/class-wpzoom-portfolio-custom-posts.php:305
+msgid "View Portfolio Layout"
 msgstr ""
 
-#: classes/class-wpzoom-portfolio-settings-page.php:247
-msgid "Premium"
+#: classes/class-wpzoom-portfolio-custom-posts.php:306
+msgid "Add New Portfolio Layout"
 msgstr ""
 
-#: classes/class-wpzoom-settings-fields.php:140
-msgid "Preview"
+#: classes/class-wpzoom-portfolio-custom-posts.php:308
+msgid "Edit Portfolio Layout"
 msgstr ""
 
-#: classes/class-wpzoom-portfolio-settings-page.php:408
-msgid "Primary Color"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-admin-menu.php:61
-msgid "PRO"
-msgstr ""
-
-#: wpzoom-portfolio.php:546
-msgid "Re-order"
-msgstr ""
-
-#: templates/taxonomy-portfolio.php:29 build/blocks/portfolio/index.php:438
-#: build/blocks/portfolio/index.php:811 build/blocks/portfolio/index.php:1014
-msgid "Read More"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:508
-msgid "Read More Button Label"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:513
-msgid "Read More button label to display"
-msgstr ""
-
-#: classes/featured-posts/class-wpzoom-portfolio-featured-posts.php:246
-msgid "Reset Order"
-msgstr ""
-
-#: classes/class-wpzoom-settings-fields.php:189
-msgid "Save Changes"
-msgstr ""
-
-#: classes/featured-posts/class-wpzoom-portfolio-featured-posts.php:245
-msgid "Save Order"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:145
-msgctxt ""
-"Screen reader text for the filter links heading on the post type listing "
-"screen. Default \"Filter posts list\". Added in 4.4"
-msgid "Filter portfolio items list"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:147
-msgctxt ""
-"Screen reader text for the items list heading on the post type listing "
-"screen. Default \"Posts list\". Added in 4.4"
-msgid "Portfolio Items list"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:148
-msgctxt ""
-"Screen reader text for the pagination heading on the post type listing "
-"screen. Default \"Posts list navigation\". Added in 4.4"
-msgid "Portfolio Items list navigation"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:212
-msgid "Search Categories"
+#: classes/class-wpzoom-portfolio-custom-posts.php:309
+msgid "Update Portfolio Layout"
 msgstr ""
 
 #: classes/class-wpzoom-portfolio-custom-posts.php:310
 msgid "Search Portfolio Layout"
 msgstr ""
 
-#: classes/class-wpzoom-portfolio-custom-posts.php:161
-msgid "Search Portfolio Posts"
+#: classes/class-wpzoom-portfolio-custom-posts.php:311
+msgid "Not Found"
 msgstr ""
 
-#: classes/class-wpzoom-portfolio-settings-page.php:418
-msgid "Secondary Color"
+#: classes/class-wpzoom-portfolio-custom-posts.php:312
+msgid "Not found in Trash"
 msgstr ""
 
-#: classes/class-wpzoom-portfolio-settings-page.php:453
-msgid "Select size for the featured image"
+#. translators: %s - taxonomy name.
+#: classes/class-wpzoom-portfolio-custom-posts.php:385
+#, php-format
+msgid "Show All %s"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:436
+msgid "Portfolio Layout Title"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:437
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:354
+msgid "Shortcode"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-custom-posts.php:438
+msgid "Date"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-metaboxes-upsell.php:71
+msgid "Video Lightbox"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-metaboxes-upsell.php:74
+msgid "Video Background on Hover"
 msgstr ""
 
 #: classes/class-wpzoom-portfolio-metaboxes-upsell.php:84
@@ -486,230 +706,1202 @@ msgstr ""
 msgid "Self-Hosted Video"
 msgstr ""
 
-#: classes/class-wpzoom-portfolio-custom-posts.php:213
-msgid "Separate categories with commas"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:393
-msgid "Set Columns Gap"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-admin-menu.php:51
-#: classes/class-wpzoom-portfolio-admin-menu.php:97
-msgid "Settings"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:437
-msgid "Shortcode"
-msgstr ""
-
-#. %s - taxonomy name.
-#: classes/class-wpzoom-portfolio-custom-posts.php:385
-#, php-format
-msgid "Show All %s"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:460
-msgid "Show Author"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:465
-msgid "Show author of the portfolio item"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:308
-msgid "Show Block Sections Expanded?"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:472
-msgid "Show Date"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:477
-msgid "Show date of the portfolio item"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:484
-msgid "Show Excerpt"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:489
-msgid "Show excerpt of the portfolio item"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:441
-msgid "Show Featured Image of the portfolio item"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:540
-#: classes/class-wpzoom-portfolio-settings-page.php:545
-msgid "Show Lightbox Caption"
-msgstr ""
-
-#: build/blocks/portfolio/index.php:510
-msgid "Show more portfolio items"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:496
-msgid "Show Read More Button"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:501
-msgid "Show read more button"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:436
-msgid "Show Thumbnail"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:274
-msgid "Slug"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:778
-msgid "Style the portfolio taxonomy archive page"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:324
-msgid "Taxonomy"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:205
-msgctxt "taxonomy general name"
-msgid "Categories"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:214
-msgctxt "taxonomy singular name"
-msgid "Category"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:287
-msgid "Taxonomy Slug"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:330
-msgid "Taxonomy Template"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:142
-msgctxt ""
-"The post type archive label used in nav menus. Default \"Post Archives\". "
-"Added in 4.4"
-msgid "Portfolio Archives"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:252
-msgid ""
-"The slug can't be the same name as your portfolio page or the layout will "
-"break. This option changes the permalink when you use the permalink type as "
-"%postname%. Visit the Settings > Permalinks page after changing this setting "
-"to flush permalinks."
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:253
-msgid ""
-"The taxonomy slug can't be the same name as your portfolio page or the "
-"layout will break. This option changes the permalink when you use the "
-"permalink type as %postname%. Visit the Settings > Permalinks page after "
-"changing this setting to flush permalinks."
-msgstr ""
-
-#. Description of the plugin
-msgid ""
-"The ultimate solution for creatives, designers, photographers, and "
-"businesses looking to showcase their work in an elegant, professional, and "
-"fully customizable way."
-msgstr ""
-
-#: build/blocks/portfolio/index.php:364
-msgid "Thumbnail"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:448
-msgid "Thumbnail Size"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:286
-msgid "Uncategorized"
-msgstr ""
-
-#: classes/featured-posts/class-wpzoom-portfolio-featured-posts.php:350
-msgid "Unpublished"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:215
-msgid "Update Category"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:309
-msgid "Update Portfolio Layout"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-admin-menu.php:76
-msgid "UPGRADE &rarr;"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-settings-page.php:336
-#: classes/class-wpzoom-portfolio-settings-page.php:341
-msgid "Use the template provided by the plugin"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-metaboxes-upsell.php:74
-msgid "Video Background on Hover"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-metaboxes-upsell.php:71
-msgid "Video Lightbox"
-msgstr ""
-
-#: build/blocks/portfolio/index.php:473
-msgid "View All"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:216
-msgid "View Category"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:305
-msgid "View Portfolio Layout"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:164
-msgid "View Portfolio Post"
-msgstr ""
-
-#: classes/class-wpzoom-portfolio-custom-posts.php:165
-msgid "View Portfolio Posts"
+#: classes/class-wpzoom-portfolio-metaboxes-upsell.php:90
+msgid "YouTube"
 msgstr ""
 
 #: classes/class-wpzoom-portfolio-metaboxes-upsell.php:90
 msgid "Vimeo"
 msgstr ""
 
-#. Author of the plugin
-msgid "WPZOOM"
+#: classes/class-wpzoom-portfolio-metaboxes-upsell.php:96
+msgid "Insert Video URL"
 msgstr ""
 
-#: wpzoom-portfolio.php:353
-msgid "WPZOOM - Blocks"
+#: classes/class-wpzoom-portfolio-metaboxes-upsell.php:97
+msgid "(YouTube and Vimeo only)"
 msgstr ""
 
-#. Name of the plugin
-msgid "WPZOOM Portfolio Lite"
+#: classes/class-wpzoom-portfolio-settings-page.php:247
+msgid "Premium"
 msgstr ""
 
-#: classes/class-wpzoom-portfolio-admin-menu.php:88
-msgid "WPZOOM Portfolio Settings Page"
+#: classes/class-wpzoom-portfolio-settings-page.php:248
+msgid "Coming Soon"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:252
+msgid "The slug can't be the same name as your portfolio page or the layout will break. This option changes the permalink when you use the permalink type as %postname%. Visit the Settings > Permalinks page after changing this setting to flush permalinks."
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:253
+msgid "The taxonomy slug can't be the same name as your portfolio page or the layout will break. This option changes the permalink when you use the permalink type as %postname%. Visit the Settings > Permalinks page after changing this setting to flush permalinks."
 msgstr ""
 
 #: classes/class-wpzoom-portfolio-settings-page.php:256
-msgid ""
-"Your current theme controls the structure of the Portfolio permalinks. Check "
-"the WPZOOM Theme Options > Portfolio Options > Permalinks section to change "
-"the structure"
+msgid "Your current theme controls the structure of the Portfolio permalinks. Check the WPZOOM Theme Options > Portfolio Options > Permalinks section to change the structure"
 msgstr ""
 
-#: classes/class-wpzoom-portfolio-metaboxes-upsell.php:90
-msgid "YouTube"
+#: classes/class-wpzoom-portfolio-settings-page.php:262
+msgid "General"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:268
+msgid "Portfolio Settings"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:274
+msgid "Slug"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:287
+msgid "Taxonomy Slug"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:304
+msgid "Taxonomy"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:310
+msgid "Taxonomy Template"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:316
+#: classes/class-wpzoom-portfolio-settings-page.php:321
+msgid "Use the template provided by the plugin"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:328
+#: build/blocks/portfolio-index/index.js:143
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio-index/index.js:143
+#: src/blocks/portfolio/index.js:573
+#: src/blocks/portfolio/index.js:917
+msgid "Layout"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:333
+#: classes/elementor/widgets/class-wpzoom-portfolio-layout-widget.php:44
+#: classes/elementor/widgets/class-wpzoom-portfolio-layout-widget.php:139
+#: build/blocks/portfolio-layouts/index.js:12
+#: src/blocks/portfolio-layouts/index.js:62
+msgid "Portfolio Layout"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:336
+#: classes/class-wpzoom-portfolio-settings-page.php:356
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:585
+msgid "Columns"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:337
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:586
+msgid "Overlay"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:338
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:587
+msgid "Masonry"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:344
+msgid "Number of posts"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:349
+msgid "Number of posts per page"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:361
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:684
+#: src/blocks/portfolio/index.js:694
+msgid "Amount of Columns"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:368
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:704
+msgid "Columns Gap"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:373
+msgid "Set Columns Gap"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:382
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:855
+#: src/blocks/portfolio/index.js:939
+msgid "Colors"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:388
+msgid "Primary Color"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:398
+msgid "Secondary Color"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:410
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:749
+#: src/blocks/portfolio/index.js:788
+msgid "Fields"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:416
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:752
+msgid "Show Thumbnail"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:421
+msgid "Show Featured Image of the portfolio item"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:428
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:760
+msgid "Thumbnail Size"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:433
+msgid "Select size for the featured image"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:440
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:279
+msgid "Show Author"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:445
+msgid "Show author of the portfolio item"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:452
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:290
+msgid "Show Date"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:457
+msgid "Show date of the portfolio item"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:464
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:300
+msgid "Show Excerpt"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:469
+msgid "Show excerpt of the portfolio item"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:476
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:308
+msgid "Show Read More Button"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:481
+msgid "Show read more button"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:488
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:315
+msgid "Read More Button Label"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:493
+msgid "Read More button label to display"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:502
+msgid "Lightbox"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:508
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:806
+msgid "Open Portfolio Items in a Lightbox"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:513
+msgid "Enable lightbox"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:520
+#: classes/class-wpzoom-portfolio-settings-page.php:525
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:812
+msgid "Show Lightbox Caption"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:753
+msgid "General configurations for portfolio plugin"
+msgstr ""
+
+#: classes/class-wpzoom-portfolio-settings-page.php:758
+msgid "Style the portfolio taxonomy archive page"
+msgstr ""
+
+#: classes/class-wpzoom-settings-fields.php:140
+msgid "Preview"
+msgstr ""
+
+#: classes/class-wpzoom-settings-fields.php:193
+msgid "Save Changes"
+msgstr ""
+
+#: classes/elementor/class-wpzoom-portfolio-elementor.php:72
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:256
+msgid "WPZOOM Portfolio"
+msgstr ""
+
+#. translators: %d: layout ID.
+#: classes/elementor/widgets/class-wpzoom-portfolio-layout-widget.php:122
+#, php-format
+msgid "(no title) #%d"
+msgstr ""
+
+#. translators: 1: opening anchor tag, 2: closing anchor tag.
+#: classes/elementor/widgets/class-wpzoom-portfolio-layout-widget.php:153
+#, php-format
+msgid "No portfolio layouts found yet. %1$sCreate your first layout%2$s, then come back and select it here."
+msgstr ""
+
+#: classes/elementor/widgets/class-wpzoom-portfolio-layout-widget.php:164
+msgid "Select Layout"
+msgstr ""
+
+#: classes/elementor/widgets/class-wpzoom-portfolio-layout-widget.php:169
+msgid "Choose a saved Portfolio Layout to display."
+msgstr ""
+
+#. translators: 1: opening "manage" anchor tag, 2: closing anchor, 3: opening "add new" anchor tag, 4: closing anchor.
+#: classes/elementor/widgets/class-wpzoom-portfolio-layout-widget.php:179
+#, php-format
+msgid "%1$sManage Portfolio Layouts%2$s or %3$sadd a new one%4$s."
+msgstr ""
+
+#: classes/elementor/widgets/class-wpzoom-portfolio-layout-widget.php:207
+msgid "Please select a Portfolio Layout from the panel on the left."
+msgstr ""
+
+#: classes/featured-posts/class-wpzoom-portfolio-featured-posts.php:247
+msgid "Save Order"
+msgstr ""
+
+#: classes/featured-posts/class-wpzoom-portfolio-featured-posts.php:248
+msgid "Reset Order"
+msgstr ""
+
+#: classes/featured-posts/class-wpzoom-portfolio-featured-posts.php:249
+msgid "Click on this button if you want to reset the default order of the items"
+msgstr ""
+
+#: classes/featured-posts/class-wpzoom-portfolio-featured-posts.php:350
+msgid "You are not allowed to edit this item."
+msgstr ""
+
+#: classes/featured-posts/class-wpzoom-portfolio-featured-posts.php:377
+msgid "Unpublished"
+msgstr ""
+
+#: classes/featured-posts/class-wpzoom-portfolio-featured-posts.php:387
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: classes/featured-posts/class-wpzoom-portfolio-featured-posts.php:418
+msgid "You are not allowed to edit one or more of these items."
+msgstr ""
+
+#: classes/featured-posts/class-wpzoom-portfolio-featured-posts.php:449
+msgid "You are not allowed to reorder these items."
+msgstr ""
+
+#: classes/featured-posts/class-wpzoom-portfolio-featured-posts.php:457
+msgid "Items reordered"
+msgstr ""
+
+#: classes/featured-posts/class-wpzoom-portfolio-featured-posts.php:464
+#, php-format
+msgid "<p>Your slideshow is limited to show %d posts.</p>"
+msgstr ""
+
+#: classes/featured-posts/class-wpzoom-portfolio-featured-posts.php:465
+#, php-format
+msgid "<p>You can change the number of the posts in <a href=\"%s\">Theme Options</a>.</p>"
+msgstr ""
+
+#: wpzoom-portfolio.php:391
+msgid "WPZOOM - Blocks"
+msgstr ""
+
+#: wpzoom-portfolio.php:429
+msgid "Different sized featured images"
+msgstr ""
+
+#: wpzoom-portfolio.php:592
+msgid "Re-order"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:18
+#: src/blocks/portfolio-index/index.js:18
+msgid "Portfolio Index"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:19
+#: src/blocks/portfolio-index/index.js:19
+msgid "A numbered list of projects. Hovering a title previews the project beside the list, and the preview stays while you move the cursor to it."
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:22
+#: src/blocks/portfolio-index/index.js:22
+msgid "portfolio"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:22
+#: src/blocks/portfolio-index/index.js:22
+msgid "index"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:22
+#: src/blocks/portfolio-index/index.js:22
+msgid "video"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:22
+#: src/blocks/portfolio-index/index.js:22
+msgid "projects"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:78
+#: src/blocks/portfolio-index/index.js:78
+msgid "Projects"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:80
+#: src/blocks/portfolio-index/index.js:80
+msgid "Category"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:85
+#: src/blocks/portfolio-index/index.js:85
+msgid "Number of projects"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:87
+#: src/blocks/portfolio-index/index.js:87
+msgid "Order"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:90
+#: src/blocks/portfolio-index/index.js:90
+msgid "Newest first"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:91
+#: src/blocks/portfolio-index/index.js:91
+msgid "Custom order"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:92
+#: src/blocks/portfolio-index/index.js:92
+msgid "Title"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:97
+#: src/blocks/portfolio-index/index.js:97
+msgid "List heading"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:101
+#: src/blocks/portfolio-index/index.js:101
+msgid "Show numbers"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:102
+#: src/blocks/portfolio-index/index.js:102
+msgid "Show dotted rail"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:103
+#: src/blocks/portfolio-index/index.js:103
+msgid "Italic active title"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:107
+#: src/blocks/portfolio-index/index.js:107
+msgid "Project panel"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:109
+#: src/blocks/portfolio-index/index.js:109
+msgid "On title click"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:110
+#: src/blocks/portfolio-index/index.js:110
+msgid "Hovering a title always previews the project. On phones the panel is hidden and titles link to the project page."
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:113
+#: src/blocks/portfolio-index/index.js:113
+msgid "Open the project in the panel"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:114
+#: src/blocks/portfolio-index/index.js:114
+msgid "Go to the project page"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:118
+#: src/blocks/portfolio-index/index.js:118
+msgid "Show the first project on load"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:119
+#: src/blocks/portfolio-index/index.js:119
+msgid "Play the hover video in the panel"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:121
+#: src/blocks/portfolio-index/index.js:121
+msgid "Media aspect ratio"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:125
+#: src/blocks/portfolio-index/index.js:125
+msgid "Cinema (2.39:1)"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:127
+#: src/blocks/portfolio-index/index.js:127
+msgid "Square"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:131
+#: src/blocks/portfolio-index/index.js:131
+msgid "Media corner radius (px)"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:132
+#: src/blocks/portfolio-index/index.js:132
+msgid "Show year"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:133
+#: src/blocks/portfolio-index/index.js:133
+msgid "Show director & client"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:134
+#: src/blocks/portfolio-index/index.js:134
+msgid "Show excerpt"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:136
+#: src/blocks/portfolio-index/index.js:136
+msgid "Project link text"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:144
+#: src/blocks/portfolio-index/index.js:144
+msgid "List width (%)"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:145
+#: src/blocks/portfolio-index/index.js:145
+msgid "Gap (px)"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:146
+#: src/blocks/portfolio-index/index.js:146
+msgid "Space between titles (px)"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:147
+#: src/blocks/portfolio-index/index.js:147
+msgid "Title size (px)"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:148
+#: src/blocks/portfolio-index/index.js:148
+msgid "Panel title size (px)"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:149
+#: src/blocks/portfolio-index/index.js:149
+msgid "Panel sticky offset (px)"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:152
+#: src/blocks/portfolio-index/index.js:152
+msgid "Color"
+msgstr ""
+
+#: build/blocks/portfolio-index/index.js:156
+#: src/blocks/portfolio-index/index.js:156
+msgid "Text"
+msgstr ""
+
+#: build/blocks/portfolio-layouts/index.js:12
+#: src/blocks/portfolio-layouts/index.js:75
+msgid "Select and display one of your portfolio layouts"
+msgstr ""
+
+#: build/blocks/portfolio-layouts/index.js:12
+#: src/blocks/portfolio-layouts/index.js:46
+msgid "Edit the layout"
+msgstr ""
+
+#: build/blocks/portfolio-layouts/index.js:12
+#: src/blocks/portfolio-layouts/index.js:47
+msgid "here"
+msgstr ""
+
+#: build/blocks/portfolio-layouts/index.js:12
+#: src/blocks/portfolio-layouts/index.js:54
+msgid "Options"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/colors-palette.js:7
+#: src/blocks/portfolio/colors-palette.js:14
+#: src/blocks/portfolio/index.js:493
+msgid "Default"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/colors-palette.js:8
+#: src/blocks/portfolio/colors-palette.js:15
+msgid "Green"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/colors-palette.js:9
+#: src/blocks/portfolio/colors-palette.js:16
+msgid "Red"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/colors-palette.js:10
+#: src/blocks/portfolio/colors-palette.js:17
+msgid "Blue"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/colors-palette.js:11
+#: src/blocks/portfolio/colors-palette.js:18
+msgid "Purple"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/style-settings.js:38
+#: src/blocks/portfolio/typography-settings.js:7
+msgid "None"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/typography-settings.js:11
+msgid "Uppercase"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/typography-settings.js:15
+msgid "Lowercase"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/typography-settings.js:19
+msgid "Capitalize"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/style-settings.js:6
+msgid "Solid"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/style-settings.js:10
+msgid "Dotted"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/style-settings.js:14
+msgid "Dashed"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/style-settings.js:18
+msgid "Double"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/style-settings.js:22
+msgid "Groove"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/style-settings.js:26
+msgid "Ridge"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/style-settings.js:30
+msgid "Inset"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/style-settings.js:34
+msgid "Outset"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/style-settings.js:42
+msgid "Hidden"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:1144
+#: src/blocks/portfolio/index.js:1163
+msgid "Portfolio"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:1164
+msgid "Display a customizable grid of portfolio items."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:269
+msgid "Show Category"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:330
+msgid "Portfolio Posts"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:334
+msgid "Blog Posts"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:355
+msgid "To output this custom layout you can use the following shortcode:"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:357
+msgid "Layout:"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:375
+msgid "Filtering"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:378
+#: src/blocks/portfolio/index.js:383
+msgid "Portfolio Items Source"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:386
+msgid "Custom Posts"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:387
+msgid "Images"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:418
+msgid "Post Type"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:437
+msgid "Remove image"
+msgstr ""
+
+#. translators: %d: total number of selected images.
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:449
+#, js-format
+msgid "Showing 9 of %d images."
+msgstr ""
+
+#. translators: %d: number of selected images.
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:454
+#, js-format
+msgid "%d image selected."
+msgid_plural "%d images selected."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:476
+msgid "Edit Gallery"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:477
+msgid "Add Images"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:489
+msgid "Order By"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:497
+msgid "Newest to Oldest"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:501
+msgid "Oldest to Newest"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:505
+msgid "A → Z"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:509
+msgid "Z → A"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:513
+msgid "Random"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:529
+#: src/blocks/portfolio/index.js:539
+msgid "Categories"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:530
+#: src/blocks/portfolio/index.js:540
+msgid "Multiple selections allowed."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:549
+msgid "Number of Items"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:558
+msgid "Show Category Filter at the Top"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:564
+msgid "Load Dynamically New Posts in Each Category"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:566
+msgid "This option will try to display the same number of posts in each category as it's configured in the Number of Posts option above."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:577
+#: src/blocks/portfolio/index.js:582
+msgid "Layout Type"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:588
+msgid "Eccentric"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:628
+msgid "Aspect Ratio"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:629
+msgid "Set a consistent aspect ratio for all images in the gallery."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:632
+msgid "Original"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:633
+msgid "Square - 1:1"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:634
+msgid "Standard - 4:3"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:635
+msgid "Portrait - 3:4"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:636
+msgid "Classic - 3:2"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:637
+msgid "Classic Portrait - 2:3"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:638
+msgid "Wide - 16:9"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:639
+msgid "Tall - 9:16"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:647
+msgid "Unlock the Eccentric Layout"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:653
+msgid "Eccentric Layout Preview"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:657
+msgid "The Eccentric layout is a PRO feature. Upgrade to WPZOOM Portfolio PRO to unlock it, along with video portfolios, hover effects and more."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:675
+msgid "Dark Mode"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:676
+msgid "Invert colors for dark backgrounds."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:714
+msgid "Item Border Radius"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:715
+msgid "Rounds the corners of portfolio items in the grid (overlay) and masonry layouts."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:725
+msgid "Show View All Button"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:732
+msgid "View All Button Label"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:741
+msgid "View All Button Link"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:768
+#: src/blocks/portfolio/index.js:790
+msgid "Show Title"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:773
+msgid "Hide Title on Hover"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:774
+msgid "Reveal the clean image (or hover video) by fading the title overlay out on hover."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:779
+msgid "Always Play Video Background"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:780
+msgid "Autoplay the hover-video on every item right away, instead of waiting for the visitor to hover. Mirrors the Inspiro theme’s portfolio behaviour. Requires items configured with a background video."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:791
+msgid "Display each image’s title. Turn off to hide the title completely."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:796
+msgid "Show Title on Hover"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:797
+msgid "Reveal the title only when hovering an item, instead of keeping it always visible."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:804
+msgid "Other Settings"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:820
+msgid "Open Album in Lightbox"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:821
+msgid "New"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:823
+msgid "When a portfolio item has album images set, show an album icon that opens them in a lightbox gallery."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:830
+msgid "Make Entire Item Clickable"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:831
+msgid "Make a click anywhere on the item trigger an action (set below), instead of only on the title."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:839
+msgid "On Item Click"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:842
+msgid "Open Single Portfolio Page"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:843
+msgid "Open Lightbox"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:845
+msgid "Choose what happens when clicking anywhere on the item."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:853
+msgid "Filter"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:860
+#: src/blocks/portfolio/index.js:944
+#: src/blocks/portfolio/index.js:1013
+#: src/blocks/portfolio/index.js:1028
+#: src/blocks/portfolio/index.js:1102
+msgid "Default Color"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:865
+#: src/blocks/portfolio/index.js:1018
+#: src/blocks/portfolio/index.js:1033
+#: src/blocks/portfolio/index.js:1108
+msgid "Hover Color"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:870
+msgid "Active Item Color"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:874
+#: src/blocks/portfolio/index.js:953
+#: src/blocks/portfolio/index.js:1037
+msgid "Typography"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:877
+#: src/blocks/portfolio/index.js:956
+#: src/blocks/portfolio/index.js:1040
+msgid "Font Size"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:884
+#: src/blocks/portfolio/index.js:971
+#: src/blocks/portfolio/index.js:1047
+msgid "Font Family"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:890
+#: src/blocks/portfolio/index.js:977
+msgid "Font Weight"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:896
+#: src/blocks/portfolio/index.js:983
+#: src/blocks/portfolio/index.js:1053
+msgid "Text Transform"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:902
+#: src/blocks/portfolio/index.js:989
+#: src/blocks/portfolio/index.js:1059
+msgid "Letter Spacing"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:909
+msgid "Alignment"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:919
+msgid "Background Opacity (Normal)"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:920
+msgid "Only takes visible effect when \"Show Title\" is enabled — otherwise the overlay is hidden by default and only appears on hover."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:928
+msgid "Background Opacity (Hover)"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:937
+msgid "Post Title"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:949
+msgid "Hover/Active Color"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:963
+msgid "Font Size - Mobile Devices"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:968
+msgid "Set Font size only for mobile devices"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:997
+msgid "Line Height"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:1006
+msgid "Buttons"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:1008
+msgid "Label Colors"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:1023
+msgid "Background Colors"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:1067
+msgid "Border Radius"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:1068
+msgid "Rounds the corners of the Load More and View All buttons."
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:1075
+msgid "Border?"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:1081
+msgid "Border Style"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:1088
+msgid "Border Width"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:1097
+msgid "Border Colors"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:1130
+msgid "Edit gallery"
+msgstr ""
+
+#: build/blocks/portfolio/index.js:1
+#: src/blocks/portfolio/index.js:1145
+msgid "Drag images, upload new ones or select files from your library to display them in the portfolio."
+msgstr ""
+
+#: build/index.js:1
+msgid "Album Gallery"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show multiple images in a lightbox gallery for this item."
 msgstr ""
