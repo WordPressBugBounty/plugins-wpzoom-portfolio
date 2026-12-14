@@ -5,7 +5,7 @@ Author URI:        https://www.wpzoom.com/
 Requires at least: 6.5
 Requires PHP:      7.4
 Tested up to:      7.2
-Stable tag:        1.4.39
+Stable tag:        1.4.40
 License:           GNU General Public License v2
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html
 Tags:              portfolio, gallery, projects, image gallery, video portfolio
@@ -175,7 +175,21 @@ Yes! View the full [Plugin Documentation](https://www.wpzoom.com/documentation/w
 6. Portfolio Block
 
 
+== Credits ==
+
+Photos in the editor's Video section, CC0, from the WordPress Photo Directory (road.mp4 was made from the second one):
+
+* https://wordpress.org/photos/photo/6267b3176a/
+* https://wordpress.org/photos/photo/57365a60d0/
+* https://wordpress.org/photos/photo/495679b102/
+* https://wordpress.org/photos/photo/2361fd426c/
+* https://wordpress.org/photos/photo/92363e3268/
+* https://wordpress.org/photos/photo/2226a15dce/
+
 == Changelog ==
+
+= 1.4.40 =
+* Improved: the video features of PRO are shown in the editor's sidebar instead of a box below it, and can be hidden
 
 = 1.4.39 =
 * New: "AI" tab in Settings with example prompts and one-click setup of WPZOOM AI Connect

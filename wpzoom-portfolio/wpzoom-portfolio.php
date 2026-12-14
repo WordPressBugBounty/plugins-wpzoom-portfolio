@@ -14,7 +14,7 @@
  * Author:      WPZOOM
  * Author URI:  https://www.wpzoom.com
  * Text Domain: wpzoom-portfolio
- * Version:     1.4.39
+ * Version:     1.4.40
  * License:     GPL2+
  * License URI: http://www.gnu.org/licenses/gpl-2.0.txt
  */
@@ -569,7 +569,7 @@ if( ! function_exists( 'wpzoom_portfolio_load_files' ) ) {
 			require_once 'classes/class-wpzoom-portfolio-template.php';
 		}
 	
-		if( ! class_exists( 'WPZOOM_Portfolio_Pro' ) && ! wpzoom_theme_has_portfolio() ) {
+		if ( is_admin() && ! wpzoom_theme_has_portfolio() ) {
 			require_once 'classes/class-wpzoom-portfolio-metaboxes-upsell.php';
 		}
 	}

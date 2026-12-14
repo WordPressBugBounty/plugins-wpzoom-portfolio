@@ -1,0 +1,483 @@
+/* The Video panel that shows what WPZOOM Portfolio PRO adds. */
+.wpzp-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.components-button .wpzp-title svg {
+	flex: none;
+	margin: -2px 0;
+	fill: none;
+}
+
+.wpzp-badge {
+	display: inline-block;
+	padding: 0 5px;
+	border-radius: 2px;
+	background: #1e1e1e;
+	color: #fff;
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	line-height: 16px;
+}
+
+.wpzp-still {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 50% 55%;
+}
+
+.wpzp-still.is-boxing {
+	object-position: 62% 30%;
+}
+
+.wpzp-rows {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.wpzp-row {
+	position: relative;
+	display: block;
+	width: 100%;
+	height: 104px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 4px;
+	background: #000;
+	color: #fff;
+	font: inherit;
+	text-align: left;
+	overflow: hidden;
+	cursor: pointer;
+}
+
+.wpzp-row::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(transparent 25%, rgba(0, 0, 0, 0.8));
+}
+
+/* The hover video plays when the mouse is over its row, as it would in a portfolio. */
+.wpzp-clip {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.wpzp-row .wpzp-clip {
+	opacity: 0;
+	transition: opacity 0.2s;
+}
+
+.wpzp-row.is-over .wpzp-clip {
+	opacity: 1;
+}
+
+.wpzp-row:focus-visible {
+	outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+	outline-offset: 2px;
+}
+
+.wpzp-row__text {
+	position: absolute;
+	bottom: 10px;
+	left: 12px;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.wpzp-row__text strong {
+	font-weight: 600;
+}
+
+.wpzp-row__text span {
+	font-size: 12px;
+}
+
+.wpzp-row svg {
+	position: absolute;
+	right: 10px;
+	bottom: 12px;
+	z-index: 1;
+	width: 24px;
+	height: 24px;
+}
+
+/* Video Hosting: its logo and name on a plain color. */
+.wpzp-row.is-hosting {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	height: 72px;
+	padding: 0 12px;
+	background: #0d1f3c;
+}
+
+.wpzp-row.is-hosting:hover {
+	background: #132b52;
+}
+
+.wpzp-row.is-hosting::after {
+	display: none;
+}
+
+.wpzp-row.is-hosting .wpzp-row__text {
+	position: static;
+}
+
+.wpzp-row .wpzp-logo {
+	flex: none;
+	width: 40px;
+	height: 40px;
+}
+
+.wpzp-panel .wpzp-hide {
+	margin-top: 12px;
+}
+
+/* The window */
+.components-modal__frame.wpzp-modal {
+	width: 100%;
+	max-width: 560px;
+}
+
+@media (min-width: 600px) {
+	.components-modal__frame.wpzp-modal {
+		width: calc(100% - 32px);
+		max-height: calc(100% - 64px);
+	}
+}
+
+/* The picture goes to the edges. */
+.wpzp-modal .components-modal__content {
+	overflow-x: hidden;
+}
+
+.wpzp-modal p {
+	margin: 20px 0;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.wpzp-modal .components-modal__header .wpzp-logo {
+	display: block;
+	width: 32px;
+	height: 32px;
+	margin-right: 8px;
+}
+
+.wpzp-modal .wpzp-features {
+	display: grid;
+	gap: 8px;
+	margin: 0 0 24px;
+	padding: 0;
+	list-style: none;
+	font-size: 14px;
+}
+
+.wpzp-features li {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+}
+
+.wpzp-features svg {
+	flex: none;
+	width: 18px;
+	height: 18px;
+	color: var(--wp-admin-theme-color, #3858e9);
+}
+
+/* The hosted videos: a big one and four small ones. */
+.wpzp-screen.is-hosting {
+	aspect-ratio: 2.4;
+}
+
+.wpzp-library {
+	position: absolute;
+	inset: 16px 48px;
+	display: grid;
+	grid-template: 1fr 1fr / 2.1fr 1fr 1fr;
+	gap: 8px;
+}
+
+.wpzp-library .wpzp-tile {
+	border-radius: 4px;
+}
+
+.wpzp-library .wpzp-tile:first-child {
+	grid-row: span 2;
+}
+
+.wpzp-play {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 44px;
+	height: 44px;
+	margin: -22px 0 0 -22px;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.6);
+	color: #fff;
+}
+
+.wpzp-play svg {
+	display: block;
+	margin: 10px 0 0 10px;
+	width: 24px;
+	height: 24px;
+}
+
+.wpzp-length {
+	position: absolute;
+	right: 6px;
+	bottom: 6px;
+	padding: 0 4px;
+	border-radius: 2px;
+	background: rgba(0, 0, 0, 0.7);
+	color: #fff;
+	font-size: 11px;
+	line-height: 16px;
+	font-variant-numeric: tabular-nums;
+}
+
+.wpzp-upload {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	background: rgba(16, 16, 18, 0.88);
+	color: #fff;
+	opacity: 0;
+	animation-name: wpzp-upload;
+}
+
+.wpzp-upload svg {
+	width: 22px;
+	height: 22px;
+}
+
+.wpzp-upload .wpzp-bar {
+	flex: none;
+	width: 60%;
+}
+
+.wpzp-upload .wpzp-bar i {
+	transform: scaleX(1);
+	animation: wpzp-uploading 7s linear infinite;
+}
+
+@keyframes wpzp-upload {
+	0%, 52% { opacity: 1; }
+	58%, 96% { opacity: 0; }
+	100% { opacity: 1; }
+}
+
+@keyframes wpzp-uploading {
+	0%, 4% { transform: scaleX(0); }
+	20% { transform: scaleX(0.35); }
+	30% { transform: scaleX(0.45); }
+	50%, 100% { transform: scaleX(1); }
+}
+
+/*
+ * A portfolio of films. The pointer goes to one: it opens in a player, or plays in its thumbnail.
+ * Without motion it shows the open player, or the film in its thumbnail.
+ */
+.wpzp-screen {
+	position: relative;
+	aspect-ratio: 2;
+	margin: 0 -32px;
+	background: #0b0b0c;
+	overflow: hidden;
+}
+
+.wpzp-screen * {
+	animation-duration: 7s;
+	animation-iteration-count: infinite;
+}
+
+.wpzp-grid {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	grid-template: 1fr 1fr / repeat(3, 1fr);
+	gap: 3px;
+}
+
+.wpzp-tile {
+	position: relative;
+	min-width: 0;
+	min-height: 0;
+	overflow: hidden;
+}
+
+.wpzp-screen.is-hover .wpzp-still {
+	filter: brightness(0.55);
+}
+
+.wpzp-screen.is-hover .wpzp-clip {
+	object-position: 30% 50%;
+	animation-name: wpzp-hot;
+}
+
+.wpzp-screen.is-hover .is-hot::after {
+	content: "";
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	height: 3px;
+	background: #fff;
+	transform: scaleX(0.6);
+	transform-origin: 0 0;
+	animation: wpzp-time 7s linear infinite;
+}
+
+.wpzp-player {
+	position: absolute;
+	inset: 0;
+	background: #000;
+	animation-name: wpzp-open;
+}
+
+.wpzp-film {
+	position: absolute;
+	inset: 12.5% 0;
+	overflow: hidden;
+}
+
+.wpzp-film .wpzp-still {
+	animation-name: wpzp-push;
+	animation-timing-function: linear;
+}
+
+.wpzp-controls {
+	position: absolute;
+	right: 16px;
+	bottom: 0;
+	left: 16px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 12.5%;
+	color: #fff;
+	font-size: 11px;
+	font-variant-numeric: tabular-nums;
+}
+
+.wpzp-controls svg {
+	flex: none;
+	width: 16px;
+	height: 16px;
+}
+
+.wpzp-bar {
+	flex: 1;
+	height: 2px;
+	background: rgba(255, 255, 255, 0.35);
+}
+
+.wpzp-bar i {
+	display: block;
+	height: 100%;
+	background: #fff;
+	transform: scaleX(0.215);
+	transform-origin: 0 0;
+}
+
+.wpzp-pointer {
+	position: absolute;
+	top: 27%;
+	left: 50%;
+	width: 22px;
+	filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+	animation-name: wpzp-pointer;
+	animation-timing-function: ease-in-out;
+}
+
+.is-lightbox .wpzp-pointer {
+	opacity: 0;
+	animation-name: wpzp-click;
+}
+
+@keyframes wpzp-hot {
+	0%, 20% { opacity: 0; }
+	24%, 92% { opacity: 1; }
+	97%, 100% { opacity: 0; }
+}
+
+@keyframes wpzp-time {
+	0%, 24% { opacity: 1; transform: scaleX(0); }
+	90% { opacity: 1; transform: scaleX(1); }
+	94%, 100% { opacity: 0; transform: scaleX(1); }
+}
+
+@keyframes wpzp-open {
+	0%, 27% { clip-path: inset(0 33.4% 50% 33.4%); opacity: 0; }
+	29% { clip-path: inset(0 33.4% 50% 33.4%); opacity: 1; }
+	38%, 92% { clip-path: inset(0); opacity: 1; }
+	97%, 100% { clip-path: inset(0); opacity: 0; }
+}
+
+@keyframes wpzp-push {
+	0%, 30% { transform: scale(1); }
+	100% { transform: scale(1.13); }
+}
+
+@keyframes wpzp-pointer {
+	0%, 4%, 100% { top: 96%; left: 84%; }
+	20%, 92% { top: 27%; left: 50%; }
+}
+
+@keyframes wpzp-click {
+	0%, 4% { top: 96%; left: 84%; opacity: 1; }
+	20%, 34% { top: 27%; left: 50%; opacity: 1; }
+	40%, 94% { top: 27%; left: 50%; opacity: 0; }
+	100% { top: 96%; left: 84%; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wpzp-screen *,
+	.wpzp-screen.is-hover .is-hot::after {
+		animation: none !important;
+	}
+
+	.wpzp-clip {
+		display: none;
+	}
+
+	.wpzp-screen.is-hover .is-hot .wpzp-still {
+		filter: none;
+	}
+}
+
+/* The Classic Editor's box */
+#wpzoom_portfolio_video_preview .hndle {
+	justify-content: flex-start;
+	gap: 8px;
+}
+
+.wpzp-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}

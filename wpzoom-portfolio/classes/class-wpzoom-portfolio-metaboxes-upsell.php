@@ -1,6 +1,9 @@
 <?php
 /**
- * Video Metabox settings class.
+ * What WPZOOM Portfolio PRO adds to a portfolio item: a lightbox video and a hover video.
+ *
+ * A Video panel in the block editor's sidebar, where PRO has the real one, and a small side box in the Classic Editor.
+ * Each person can hide it for good.
  *
  * @package Wpzoom_Portfolio
  */
@@ -8,206 +11,125 @@
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || exit;
 
-/**
- * Extends the functionality of the base plugin to add new features.
- *
- * @since 1.0.0
- */
+class WPZOOM_Portfolio_Metaboxes_Upsell {
 
- class WPZOOM_Portfolio_Metaboxes_Upsell {
+	const ACTION = 'wpzoom_portfolio_hide_video_preview';
 
-	/**
-	 * The Constructor.
-	 */
 	public function __construct() {
-
-		add_action( 'add_meta_boxes', array( $this, 'add_meta_box' ) );
-		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_scripts' ) );
-
+		add_action( 'add_meta_boxes_portfolio_item', array( $this, 'add_meta_box' ), 30 );
+		// After the panels of PRO and of themes.
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ), 40 );
+		add_action( 'wp_ajax_' . self::ACTION, array( $this, 'hide' ) );
 	}
 
-	public function enqueue_admin_scripts() {
+	/** Not with PRO, not in themes with videos in their own portfolio, not for people who hid it. */
+	private function is_needed() {
+		return ! defined( 'WPZOOM_PORTFOLIO_PRO_VERSION' )
+			&& ! function_exists( 'wpzoom_portfolio_video_settings' )
+			&& ! wp_script_is( 'wpz-video-panel', 'enqueued' )
+			&& ! get_user_meta( get_current_user_id(), self::ACTION, true );
+	}
 
-		$current_screen = get_current_screen();
-		if( $current_screen->id !== 'portfolio_item' ) {
+	private static function pro_url( $campaign ) {
+		return 'https://www.wpzoom.com/plugins/portfolio-pro/?utm_source=wpadmin&utm_medium=portfolio-free&utm_campaign=' . $campaign;
+	}
+
+	/** The videos PRO adds, also shown by the panel. */
+	private static function videos() {
+		return array(
+			'lightbox' => array(
+				'title' => __( 'Lightbox video', 'wpzoom-portfolio' ),
+				'short' => __( 'Play the full film on click', 'wpzoom-portfolio' ),
+				'text'  => __( 'Visitors watch your film without leaving your portfolio. Use YouTube, Vimeo or your own files, or let us host it.', 'wpzoom-portfolio' ),
+			),
+			'hover'    => array(
+				'title' => __( 'Hover video', 'wpzoom-portfolio' ),
+				'short' => __( 'Show a few seconds on mouse over', 'wpzoom-portfolio' ),
+				'text'  => __( 'Your thumbnails come alive. A few seconds of the film play when the mouse is over it, before anyone clicks.', 'wpzoom-portfolio' ),
+			),
+			'hosting'  => array(
+				'title'    => __( 'WPZOOM Video Hosting', 'wpzoom-portfolio' ),
+				'short'    => __( '5 videos included, no ads', 'wpzoom-portfolio' ),
+				'text'     => __( 'Upload your films in WordPress. We host and stream them for you.', 'wpzoom-portfolio' ),
+				'features' => array(
+					__( 'No ads, logos or suggested videos', 'wpzoom-portfolio' ),
+					__( 'Streams in the right quality for each visitor', 'wpzoom-portfolio' ),
+					__( 'Large files never touch your hosting’s upload limits', 'wpzoom-portfolio' ),
+					__( 'Use a video in your portfolio or on any page', 'wpzoom-portfolio' ),
+					__( '5 videos included, up to 10 minutes each', 'wpzoom-portfolio' ),
+				),
+			),
+		);
+	}
+
+	public function enqueue() {
+		$screen = get_current_screen();
+		if ( ! $screen || 'post' !== $screen->base || 'portfolio_item' !== $screen->post_type || ! $this->is_needed() ) {
 			return;
 		}
 
-        wp_enqueue_style(
-            'wpzoom-video-embed',
-            WPZOOM_PORTFOLIO_URL . 'assets/admin/css/admin-video.css',
-            array(),
-            WPZOOM_PORTFOLIO_VERSION
-        );
+		$block = $screen->is_block_editor();
+		$deps  = $block ? array( 'wp-plugins', 'wp-editor', 'wp-edit-post', 'wp-element', 'wp-components', 'wp-data', 'wp-preferences' ) : array();
 
+		wp_enqueue_style( 'wpzoom-portfolio-video-preview', WPZOOM_PORTFOLIO_URL . 'assets/admin/css/video-preview.css', $block ? array( 'wp-components' ) : array(), WPZOOM_PORTFOLIO_VERSION );
+		wp_enqueue_script( 'wpzoom-portfolio-video-preview', WPZOOM_PORTFOLIO_URL . 'assets/admin/js/video-preview.js', $deps, WPZOOM_PORTFOLIO_VERSION, true );
+		wp_localize_script(
+			'wpzoom-portfolio-video-preview',
+			'wpzoomPortfolioVideoPreview',
+			array(
+				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+				'action'  => self::ACTION,
+				'nonce'   => wp_create_nonce( self::ACTION ),
+				'videos'  => self::videos(),
+				'images'  => WPZOOM_PORTFOLIO_URL . 'assets/admin/images/video-preview/',
+				'url'     => self::pro_url( 'video-panel-free' ),
+				'labels'  => array(
+					'panel'   => __( 'Video', 'wpzoom-portfolio' ),
+					'badge'   => __( 'PRO', 'wpzoom-portfolio' ),
+					'button'  => __( 'Get Portfolio PRO', 'wpzoom-portfolio' ),
+					'newTab'  => __( '(opens in a new tab)', 'wpzoom-portfolio' ),
+					'hide'    => __( 'Hide this section', 'wpzoom-portfolio' ),
+				),
+			)
+		);
 	}
 
-	public function add_meta_box( $post_type ) {
-
+	/** The Classic Editor. */
+	public function add_meta_box() {
 		global $wp_meta_boxes;
 
-		if ( ! isset( $wp_meta_boxes['portfolio_item']['normal']['high']['wpzoom_portfolio_video_settings'] ) ) {
-			add_meta_box(
-				'wpzoom_portfolio_video_settings',
-				'Video Settings [WPZOOM Portfolio] <span>PRO Feature</span>',
-				array( $this, 'video_settings' ),
-				'portfolio_item',
-				'normal',
-				'high'
-			);
+		$screen = get_current_screen();
+		if ( ( $screen && $screen->is_block_editor() ) || ! $this->is_needed() || isset( $wp_meta_boxes['portfolio_item']['normal']['high']['wpzoom_portfolio_video_settings'] ) ) {
+			return;
 		}
-
+		add_meta_box(
+			'wpzoom_portfolio_video_preview',
+			__( 'Video', 'wpzoom-portfolio' ) . ' <span class="wpzp-badge">' . __( 'PRO', 'wpzoom-portfolio' ) . '</span>',
+			array( $this, 'render' ),
+			'portfolio_item',
+			'side',
+			'low'
+		);
 	}
 
-
-	public function video_settings( $post ) {
-
-		$this->get_tabs_inline_style();	
-
+	public function render() {
+		foreach ( self::videos() as $video ) {
+			echo '<p><strong>' . esc_html( $video['title'] ) . '</strong><br>' . esc_html( $video['text'] ) . '</p>';
+		}
 		?>
-		<div class="portfolio-tabs">
-			<ul class="metabox-tabs">
-				<li data-tab-order="0" class="tab ui-tabs-tab ui-corner-top ui-state-default ui-tab ui-tabs-active ui-state-active">
-					<a class="active" href="#portfolio-popup"><?php _e( 'Video Lightbox', 'wpzoom-portfolio'); ?></a>
-				</li>
-				<li data-tab-order="1" class="tab">
-					<a href="#portfolio-background"><?php _e( 'Video Background on Hover', 'wpzoom-portfolio'); ?></a>
-				</li>
-			</ul>
-
-			<div class="zoom-tab" id="portfolio-popup">
-
-				<div class="radio-switcher">
-
-					<p class="description">Using this option you can display a video in a lightbox which can be opened clicking on the <strong>Play</strong> button in galleries.</p>
-
-					<h3><?php _e('Select Video Source:', 'wpzoom-portfolio'); ?></h3>
-
-					<input type="radio" name="wpzoom_portfolio_popup_video_type" id="video_6" value="self_hosted">
-					<label for="video_6" class="label_vid_self"><?php _e( 'Self-Hosted Video', 'wpzoom-portfolio' ) ?></label>
-
-					&nbsp;&nbsp;&nbsp;<input type="radio" id="video_7" name="wpzoom_portfolio_popup_video_type" value="external_hosted" checked>
-					<label class="label_vid_url" for="video_7"><strong class="wpz_video_embed_icons"><span class="wpzoom-youtube-play-icon"><svg height="100%" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;" version="1.1" viewBox="0 0 512 512" width="100%" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:serif="http://www.serif.com/" xmlns:xlink="http://www.w3.org/1999/xlink"><g><path d="M501.299,132.766c-5.888,-22.03 -23.234,-39.377 -45.264,-45.264c-39.932,-10.701 -200.037,-10.701 -200.037,-10.701c0,0 -160.105,0 -200.038,10.701c-22.025,5.887 -39.376,23.234 -45.264,45.264c-10.696,39.928 -10.696,123.236 -10.696,123.236c0,0 0,83.308 10.696,123.232c5.888,22.03 23.239,39.381 45.264,45.268c39.933,10.697 200.038,10.697 200.038,10.697c0,0 160.105,0 200.037,-10.697c22.03,-5.887 39.376,-23.238 45.264,-45.268c10.701,-39.924 10.701,-123.232 10.701,-123.232c0,0 0,-83.308 -10.701,-123.236Z" style="fill:#ed1f24;fill-rule:nonzero;"/><path d="M204.796,332.803l133.018,-76.801l-133.018,-76.801l0,153.602Z" style="fill:#fff;fill-rule:nonzero;"/></g></svg></span><?php _e( 'YouTube', 'wpzoom-portfolio' ) ?> <span class="wpz_embed_sep">/</span> <span class="wpzoom-vimeo-icon"><svg enable-background="new 0 0 32 32" height="18px" id="Layer_1" version="1.0" viewBox="0 0 32 32" width="18px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path clip-rule="evenodd" d="M31.862,7.204c0.239-1.359,0.233-2.759-0.593-3.815  c-1.155-1.482-3.612-1.537-5.296-1.275c-1.371,0.212-6.002,2.287-7.578,7.252c2.792-0.216,4.257,0.204,3.988,3.324  c-0.114,1.307-0.764,2.737-1.488,4.108c-0.838,1.58-2.409,4.685-4.469,2.447c-1.855-2.014-1.716-5.865-2.141-8.43  c-0.236-1.439-0.485-3.232-0.95-4.712c-0.4-1.273-1.318-2.808-2.44-3.14c-1.206-0.36-2.697,0.202-3.573,0.725  C4.535,5.352,2.412,7.717,0,9.668v0.183c0.479,0.463,0.605,1.224,1.311,1.327c1.659,0.248,3.241-1.569,4.346,0.321  c0.67,1.156,0.879,2.424,1.31,3.669c0.574,1.659,1.019,3.467,1.489,5.375c0.793,3.231,1.771,8.062,4.523,9.244  c1.405,0.604,3.516-0.205,4.584-0.848c2.896-1.739,5.151-4.26,7.082-6.824C29.06,16.046,31.496,9.17,31.862,7.204z" fill="#00ADEF" fill-rule="evenodd"/><g/><g/><g/><g/><g/><g/></svg></span><?php _e( 'Vimeo', 'wpzoom-portfolio' ) ?></strong></label>
-
-				</div>
-
-				<div class="wpzoom_external_hosted switch-wrapper" style="display: inline-block; width: 100%;">
-					<p>
-						<label for="wpzoom_portfolio_video_popup_url"><strong><?php _e( 'Insert Video URL', 'wpzoom-portfolio' ); ?></strong>
-							<em><?php _e( '(YouTube and Vimeo only)', 'wpzoom-portfolio' ); ?></em>
-						</label>
-
-						<span class="preview-video-input-span">
-							<input type="text" id="wpzoom_portfolio_video_popup_url" class="preview-video-input widefat" name="wpzoom_portfolio_video_popup_url" data-response-type="thumb" value="https://vimeo.com/211672238"/>
-						</span>
-					</p>
-					<div class="wpzoom_video_external_preview">
-						<div style="float: left;">
-							<img style="float: left;" src="https://www.wpzoom.com/wp-content/uploads/2023/05/vimeo.jpeg" width="400">
-							<small style="float: left; clear: both; margin-top: 10px;" class="button">Set as Featured Image</small>
-						</div>
-					</div>
-				</div>
-
-			</div>
-		</div>
-		<div class="wpzoom-overlay-metabox-upsell">
-			<a href="https://www.wpzoom.com/plugins/portfolio-pro/?utm_source=wpadmin&utm_medium=portfolio-free&utm_campaign=video-metabox-free" target="_blank">Get the PRO version &rarr;</a>
-		</div>
-	<?php
-	}
-
-	/**
-	 * Inline styles for tabs that a rendered in metaboxes.
-	 */
-	public function get_tabs_inline_style(){
-		?>
-		<style type="text/css">
-
-            .wpz_list {
-                font-size: 12px;
-            }
-
-            .wpz_border {
-                border-bottom: 1px solid #EEEEEE;
-                padding: 0 0 10px;
-            }
-
-			ul.metabox-tabs {
-				margin-bottom: 25px;
-				padding: 0;
-                display: flex;
-                border-bottom: 1px solid #e1e1e1;
-                justify-content: flex-start;
-			}
-			ul.metabox-tabs li {
-				list-style: none;
-                padding: 15px;
-                margin: 0 10px 0 0;
-			}
-			ul.metabox-tabs li.tab a {
- 				outline: none;
-                font-weight: 600;
-				text-decoration: none;
- 			}
-
-            ul.metabox-tabs li a:hover {
-                color: var(--wp-admin-theme-color);
-            }
-
-			ul.metabox-tabs li.ui-tabs-active  {
-                border-bottom: 1px solid var(--wp-admin-theme-color);
-                box-shadow: inset 0 0 0 var(--wp-admin-border-width-focus) transparent,inset 0 -1.5px 0 0 var(--wp-admin-theme-color)
-			}
-
-			ul.metabox-tabs li.link {
-				margin-left: 4px;
-			}
-			ul.metabox-tabs li.link a {
-				text-decoration: none;
-			}
-			ul.metabox-tabs li.link a:hover {
-				text-decoration: underline;
-			}
-			ul.metabox-tabs {
-			}
-			ul.metabox-tabs li a {
-				color: #454545;
-			}
-
-			.zoom-tab {
-				padding: 10px 0 15px;
-			}
-			.zoom-tab .dnt{
-				display: none;
-			}
-			.preview-video-input-span {
-				position: relative;
-			}
-			.preview-video-input-span img.wpzoom-preloader {
-				position: absolute;
-				right: 6px;
-				top: 0;
-			}
-			.wpz_video_embed_icons i {
-				font-size: 20px;
-				margin: 0 5px 0 0;
-				vertical-align: middle;
-			}
-			.wpz_video_embed_icons .fa-youtube-play {
-				color: #cc181e;
-			}
-			.wpz_video_embed_icons .fa-vimeo {
-				color: #1ab7ea;
-			}
-			.wpz_embed_sep {
-				color: #ccc;
-				font-weight: normal;
-				margin: 0 5px;
-			}
-		</style>
+		<p class="wpzp-actions">
+			<a class="button button-primary" href="<?php echo esc_url( self::pro_url( 'video-box-free' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get Portfolio PRO', 'wpzoom-portfolio' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'wpzoom-portfolio' ); ?></span></a>
+			<button type="button" class="button-link wpzp-hide"><?php esc_html_e( 'Hide this section', 'wpzoom-portfolio' ); ?></button>
+		</p>
 		<?php
 	}
- }
- 
-new WPZOOM_Portfolio_Metaboxes_Upsell;
+
+	/** Hidden for good, for this person. */
+	public function hide() {
+		check_ajax_referer( self::ACTION );
+		update_user_meta( get_current_user_id(), self::ACTION, 1 );
+		wp_send_json_success();
+	}
+}
+
+new WPZOOM_Portfolio_Metaboxes_Upsell();
