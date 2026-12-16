@@ -43,144 +43,142 @@ class WPZOOM_Portfolio_Settings_Fields {
 	}
 
 	/**
+	 * The name of an option's field.
+	 *
+	 * @param array $args
+	 * @return string
+	 */
+	private static function name( $args ) {
+		return 'wpzoom-portfolio-settings[' . $args['label_for'] . ']';
+	}
+
+	/**
+	 * The line of text below a field.
+	 *
+	 * @param array $args
+	 * @return void
+	 */
+	private static function description( $args ) {
+		if ( ! empty( $args['description'] ) ) {
+			echo '<p class="wpzpf-hint">' . wp_kses_post( $args['description'] ) . '</p>';
+		}
+	}
+
+	/**
 	 * HTML for Input field type
+	 *
+	 * Besides the usual: prefix and suffix (text around the field), unit, placeholder, min and max.
 	 *
 	 * @param array $args
 	 * @return void
 	 */
 	public function input( $args ) {
-		
-		$value = self::parse_text_field( $args );
-		$type  = isset( $args['type'] ) ? $args['type'] : 'text';
-		$is_id_only = isset( $args['id_only'] ) ? true : false;
-		//$name = ! $is_id_only ? 'wpzoom-portfolio-settings[' . esc_attr( $args['label_for'] ) . ']' : esc_attr( $args['label_for'] );
-		$name = 'wpzoom-portfolio-settings[' . esc_attr( $args['label_for'] ) . ']';
-		$readonly = isset( $args['readonly'] ) && true === $args['readonly'] ? 'readonly' : '';
-		
-		?>
-		<fieldset class="wpzoom-pb-field-input">
-			<?php
-			if ( isset( $args['badge'] ) ) {
-				echo wp_kses_post( $args['badge'] ); }
-				$this->create_nonce_field( $args );
-			?>
+		$value    = self::parse_text_field( $args );
+		$type     = isset( $args['type'] ) ? $args['type'] : 'text';
+		$readonly = isset( $args['readonly'] ) && true === $args['readonly'];
+		$around   = isset( $args['prefix'] ) || isset( $args['suffix'] );
 
-			<input name="<?php echo $name; ?>" type="<?php echo esc_attr( $type ); ?>" <?php echo $readonly ?> id="<?php echo esc_attr( $args['label_for'] ); ?>" value="<?php echo esc_attr( $value ); ?>" class="regular-text" <?php echo ( self::is_disabled( $args ) ? 'disabled' : '' ); ?>/>
+		if ( isset( $args['badge'] ) ) {
+			echo wp_kses_post( $args['badge'] );
+		}
+		$this->create_nonce_field( $args );
 
-			<?php if ( isset( $args['description'] ) ) : ?>
-				<p class="description">
-					<?php echo wp_kses_post( $args['description'] ); ?>
-				</p>
-			<?php endif ?>
-		</fieldset>
-		<?php
+		echo '<div class="wpzpf-input' . ( $around ? ' wpzpf-input--around' : '' ) . ( $readonly ? ' is-readonly' : '' ) . '">';
+		if ( isset( $args['prefix'] ) ) {
+			echo '<span>' . esc_html( $args['prefix'] ) . '</span>';
+		}
+		printf( '<input type="%s" id="%s" name="%s" value="%s"', esc_attr( $type ), esc_attr( $args['label_for'] ), esc_attr( self::name( $args ) ), esc_attr( $value ) );
+		foreach ( array( 'placeholder', 'min', 'max' ) as $attribute ) {
+			if ( isset( $args[ $attribute ] ) ) {
+				printf( ' %s="%s"', esc_attr( $attribute ), esc_attr( $args[ $attribute ] ) );
+			}
+		}
+		echo ( $readonly ? ' readonly' : '' ) . ( self::is_disabled( $args ) ? ' disabled' : '' ) . '>';
+		foreach ( array( 'suffix', 'unit' ) as $text ) {
+			if ( isset( $args[ $text ] ) ) {
+				echo '<span>' . esc_html( $args[ $text ] ) . '</span>';
+			}
+		}
+		echo '</div>';
+		self::description( $args );
 	}
 
 	/**
-	 * HTML for Checkbox field type
+	 * HTML for Checkbox field type: a switch, or with multi and options a list of checkboxes.
 	 *
 	 * @param array $args
 	 * @return void
 	 */
 	public function checkbox( $args ) {
-		
-		$checked     = self::parse_checkbox_field( $args );
-		$has_preview = isset( $args['preview'] ) && $args['preview'] === true;
-		$multi = isset( $args['multi'] ) && $args['multi'] === true;
+		$name = self::name( $args );
 
-		$default_options = isset( $args['default'] ) && is_array( $args['default'] ) ? $args['default'] : array();
-		$opts = WPZOOM_Portfolio_Settings::get( $args['label_for'] );
-		$multi_value = !isset( $opts ) ? $default_options: $opts;
-		
-		?>
-		<fieldset class="wpzoom-pb-field-checkbox">
-			<?php
-			if ( isset( $args['badge'] ) ) {
-				echo wp_kses_post( $args['badge'] ); }
-				$this->create_nonce_field( $args );
-			?>
-			<?php if ( ! $multi ) : ?>
-				<label class="switch" for="<?php echo esc_attr( $args['label_for'] ); ?>">
-					<input type="hidden" name="wpzoom-portfolio-settings[<?php echo esc_attr( $args['label_for'] ); ?>]" value="0" />
-					<input name="wpzoom-portfolio-settings[<?php echo esc_attr( $args['label_for'] ); ?>]" type="checkbox" id="<?php echo esc_attr( $args['label_for'] ); ?>" value="1" <?php checked( '1', $checked ); ?> <?php echo ( self::is_disabled( $args ) ? 'disabled' : '' ); ?>/>
-					<div class="slider round"></div>
-				</label>
-				<label for="<?php echo esc_attr( $args['label_for'] ); ?>">
-					<?php if ( isset( $args['description'] ) ) : ?>
-						<?php echo wp_kses_post( $args['description'] ); ?>
-					<?php endif ?>
-				</label>
-			<?php else: ?>
-				<div class="wpzoom-portfolio-pro-settings-multicheckbox">
-					<input type="hidden" name="wpzoom-portfolio-settings[<?php echo esc_attr( $args['label_for'] ); ?>]" value="0" />
-					<?php foreach ( $args['options'] as $key => $checkbox_item ) { ?>
-						<input name="wpzoom-portfolio-settings[<?php echo esc_attr( $args['label_for'] ); ?>][]" type="checkbox" id="<?php echo esc_attr( $key ); ?>" value="<?php echo esc_attr( $key ); ?>" <?php echo $checked = ( is_array( $multi_value ) && in_array( $key, $multi_value ) ? ' checked="checked"' : '' ) ?> />
-						<label for="<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $checkbox_item ); ?></label>
-					<?php } ?>
-				</div>
-				<?php if ( isset( $args['description'] ) ) : ?>
-					<p class="description">
-						<?php echo wp_kses_post( $args['description'] ); ?>
-					</p>
-				<?php endif ?>
-			<?php endif; ?>
-			
-			<?php if ( $has_preview ) : ?>
+		if ( isset( $args['badge'] ) ) {
+			echo wp_kses_post( $args['badge'] );
+		}
+		$this->create_nonce_field( $args );
 
-				<?php
-				$filename              = WPZOOM_PORTFOLIO_PATH . 'dist/assets/images/previews/' . esc_attr( $args['label_for'] ) . '.png';
-				$preview_position      = isset( $args['preview_pos'] ) ? $args['preview_pos'] : 'right';
-				$preview_thumbnail_url = untrailingslashit( WPZOOM_PORTFOLIO_URL ) . '/dist/assets/images/previews/' . esc_attr( $args['label_for'] ) . '.png';
+		// What is saved when nothing is checked.
+		echo '<input type="hidden" name="' . esc_attr( $name ) . '" value="0">';
 
-				if ( file_exists( $filename ) ) {
-					printf(
-						'<span class="wpzoom-pb-field-preview dashicons dashicons-visibility" data-preview-position="%s" data-preview-thumbnail="%s" title="%s"></span>',
-						$preview_position,
-						$preview_thumbnail_url,
-						esc_html__( 'Preview', 'wpzoom-portfolio' )
-					);
-				}
-				?>
+		if ( ! empty( $args['multi'] ) ) {
+			$checked = WPZOOM_Portfolio_Settings::get( $args['label_for'] );
+			$checked = is_array( $checked ) ? $checked : array();
+			echo '<div class="wpzpf-checks" role="group" aria-labelledby="' . esc_attr( $args['label_for'] ) . '-label">';
+			foreach ( $args['options'] as $value => $text ) {
+				printf( '<label><input type="checkbox" name="%s[]" value="%s"%s> %s</label>', esc_attr( $name ), esc_attr( $value ), checked( in_array( (string) $value, $checked, true ), true, false ), esc_html( $text ) );
+			}
+			echo '</div>';
+			self::description( $args );
+			return;
+		}
 
-			<?php endif ?>
-
-		</fieldset>
-		<?php
+		printf(
+			'<label class="wpzpf-switch"><input type="checkbox" id="%s" name="%s" value="1"%s%s><span></span></label>',
+			esc_attr( $args['label_for'] ),
+			esc_attr( $name ),
+			checked( '1', self::parse_checkbox_field( $args ), false ),
+			self::is_disabled( $args ) ? ' disabled' : ''
+		);
+		self::description( $args );
 	}
 
 	/**
-	 * HTML for Select field type
+	 * HTML for Select field type: pictures when the options have them (images), buttons when they are few and short,
+	 * else a list.
 	 *
 	 * @param array $args
 	 * @return void
 	 */
 	public function select( $args ) {
+		$id       = $args['label_for'];
+		$selected = (string) self::parse_select_field( $args );
+		$options  = apply_filters( 'wpz-portfolio_select_' . str_replace( 'wpzoom_portfolio_settings_', '', $id ), $args['options'] );
+		$images   = isset( $args['images'] ) ? $args['images'] : array();
+		$disabled = self::is_disabled( $args ) ? ' disabled' : '';
 
-		$selected = self::parse_select_field( $args );
-		$option_id = str_replace( 'wpzoom_portfolio_settings_', '', $args['label_for'] );
-		$args['options'] = apply_filters( 'wpz-portfolio_select_' . $option_id, $args['options'] );
-		
-		?>
-		<fieldset class="wpzoom-pb-field-select">
-			<?php $this->create_nonce_field( $args ); ?>
-			<select id="<?php echo esc_attr( $args['label_for'] ); ?>"
-				name="wpzoom-portfolio-settings[<?php echo esc_attr( $args['label_for'] ); ?>]"
-				<?php echo ( self::is_disabled( $args ) ? 'disabled' : '' ); ?>
-			 >
-				<?php foreach ( $args['options'] as $value => $text ) : ?>
-					 <option value="<?php echo esc_attr( $value ); ?>" <?php selected( $value, $selected ); ?>>
-						<?php echo esc_html( $text ); ?>
-					 </option>
-				<?php endforeach ?>
-			 </select>
+		$this->create_nonce_field( $args );
 
-			<?php if ( isset( $args['description'] ) ) : ?>
-				 <p class="description">
-					<?php echo wp_kses_post( $args['description'] ); ?>
-				 </p>
-			<?php endif ?>
-		</fieldset>
-		<?php
+		if ( $images || ( count( $options ) <= 4 && strlen( implode( '', $options ) ) <= 48 ) ) {
+			if ( ! array_key_exists( $selected, $options ) ) {
+				$selected = (string) key( $options );
+			}
+			echo '<div id="' . esc_attr( $id ) . '" class="' . ( $images ? 'wpzpf-pictures' : 'wpzpf-buttons' ) . '" role="radiogroup" aria-labelledby="' . esc_attr( $id ) . '-label">';
+			foreach ( $options as $value => $text ) {
+				printf( '<label><input type="radio" name="%s" value="%s"%s%s><span>', esc_attr( self::name( $args ) ), esc_attr( $value ), checked( (string) $value, $selected, false ), $disabled ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static.
+				if ( isset( $images[ $value ] ) ) {
+					echo '<img src="' . esc_url( $images[ $value ] ) . '" width="180" height="120" alt="">';
+				}
+				echo esc_html( $text ) . '</span></label>';
+			}
+			echo '</div>';
+		} else {
+			echo '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( self::name( $args ) ) . '"' . $disabled . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static.
+			foreach ( $options as $value => $text ) {
+				printf( '<option value="%s"%s>%s</option>', esc_attr( $value ), selected( (string) $value, $selected, false ), esc_html( $text ) );
+			}
+			echo '</select>';
+		}
+		self::description( $args );
 	}
 
 	/**
@@ -241,32 +239,30 @@ class WPZOOM_Portfolio_Settings_Fields {
 	}
 
 	/**
-	 * HTML for Color Picker field
+	 * HTML for Color Picker field: the browser's own picker, and the value next to it.
 	 *
 	 * @since 2.3.2
 	 * @param array $args
 	 * @return void
 	 */
 	public function colorpicker( $args ) {
-		$value         = self::parse_text_field( $args );
-		$default_value = WPZOOM_Portfolio_Settings::get_default_option_value( $args['label_for'] );
-		?>
-		<fieldset class="wpzoom-pb-field-color-picker">
-			<?php
-			if ( isset( $args['badge'] ) ) {
-				echo wp_kses_post( $args['badge'] ); }
-				$this->create_nonce_field( $args );
-			?>
+		$value = strtoupper( self::parse_text_field( $args ) );
+		// The picker only takes six digits.
+		$full = preg_match( '/^#[0-9A-F]{3}$/', $value ) ? preg_replace( '/[0-9A-F]/', '$0$0', $value ) : $value;
 
-			<input name="wpzoom-portfolio-settings[<?php echo esc_attr( $args['label_for'] ); ?>]" type="text" id="<?php echo esc_attr( $args['label_for'] ); ?>" value="<?php echo strtoupper( $value ); ?>" data-default-color="<?php echo esc_attr( $default_value ); ?>" class="wpzoom-pb-color-picker" />
+		if ( isset( $args['badge'] ) ) {
+			echo wp_kses_post( $args['badge'] );
+		}
+		$this->create_nonce_field( $args );
 
-			<?php if ( isset( $args['description'] ) ) : ?>
-				<p class="description">
-					<?php echo wp_kses_post( $args['description'] ); ?>
-				</p>
-			<?php endif ?>
-		</fieldset>
-		<?php
+		printf(
+			'<div class="wpzpf-color"><input type="color" value="%s" aria-labelledby="%2$s-label"><input type="text" id="%2$s" name="%3$s" value="%4$s" maxlength="7" spellcheck="false"></div>',
+			esc_attr( strtolower( $full ) ),
+			esc_attr( $args['label_for'] ),
+			esc_attr( self::name( $args ) ),
+			esc_attr( $value )
+		);
+		self::description( $args );
 	}
 
 	/**
@@ -381,32 +377,5 @@ class WPZOOM_Portfolio_Settings_Fields {
 	 */
 	public static function is_disabled( $args ) {
 		return isset( $args['disabled'] ) && true === $args['disabled'];
-	}
-
-	/**
-	 * Enqueue scripts and styles
-	 *
-	 * @param string $hook
-	 */
-	public function scripts( $hook ) {
-		$pos = strpos( $hook, WPZOOM_PORTFOLIO_SETTINGS_PAGE );
-
-		if ( $pos === false ) {
-			return;
-		}
-
-		wp_enqueue_style(
-			'wpzoom-portfolio-admin-style',
-			untrailingslashit( WPZOOM_PORTFOLIO_URL ) . '/assets/admin/css/style.css',
-			array(),
-			WPZOOM_PORTFOLIO_VERSION
-		);
-
-		wp_enqueue_script(
-			'wpzoom-portfolio-admin-script',
-			untrailingslashit( WPZOOM_PORTFOLIO_URL ) . '/assets/admin/js/script.js',
-			array( 'jquery' ),
-			WPZOOM_PORTFOLIO_VERSION
-		);
 	}
 }

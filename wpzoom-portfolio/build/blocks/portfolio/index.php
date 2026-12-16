@@ -299,6 +299,22 @@ class WPZOOM_Blocks_Portfolio {
 			'type'    => 'number',
 			'default' => 0
 		],
+		// What happens to the items of the grid and masonry layouts under the pointer. Empty is the dark overlay that
+		// blocks always had; they don't store it, so it has to stay the default. New blocks are added with "spotlight".
+		'hoverStyle' => [
+			'type'    => 'string',
+			'default' => ''
+		],
+		// Empty is the place that belongs to the hover style.
+		'overlayTitlePosition' => [
+			'type'    => 'string',
+			'default' => ''
+		],
+		// category; with Portfolio PRO also client, director or year.
+		'overlayDetail' => [
+			'type'    => 'string',
+			'default' => ''
+		],
 		'hideTitleOnHover' => [
 			'type'    => 'boolean',
 			'default' => false
@@ -501,6 +517,33 @@ class WPZOOM_Blocks_Portfolio {
 		}
 
 		$layout_class = ' layout-' . $layout;
+
+		$is_spotlight = isset( $attr['hoverStyle'] ) && 'spotlight' === $attr['hoverStyle'] && in_array( $layout, array( 'grid', 'masonry' ), true );
+		if ( $is_spotlight ) {
+			$layout_class .= ' hover-spotlight';
+		}
+
+		// Colors left empty, as in new blocks: the text color of the site in place of the green.
+		$is_neutral = false;
+		foreach ( array( 'primaryColor', 'secondaryColor', 'filterActiveColor' ) as $color_key ) {
+			$is_neutral = $is_neutral || ( isset( $attr[ $color_key ] ) && '' === $attr[ $color_key ] );
+		}
+		if ( $is_neutral ) {
+			$layout_class .= ' neutral-colors';
+		}
+
+		// Where the title is on the item. The style's own place (the center, or the bottom left with Spotlight) needs no class.
+		$title_position = isset( $attr['overlayTitlePosition'] ) ? $attr['overlayTitlePosition'] : '';
+		if (
+			in_array( $layout, array( 'grid', 'masonry' ), true )
+			&& in_array( $title_position, array( 'top-left', 'top-center', 'top-right', 'center-left', 'center', 'center-right', 'bottom-left', 'bottom-center', 'bottom-right' ), true )
+			&& $title_position !== ( $is_spotlight ? 'bottom-left' : 'center' )
+		) {
+			$layout_class .= ' title-pos title-pos-' . $title_position;
+		}
+
+		// What is above the title in these layouts.
+		$overlay_detail = isset( $attr['overlayDetail'] ) ? sanitize_key( $attr['overlayDetail'] ) : '';
 		$columns = isset( $attr[ 'columnsAmount' ] ) && ! empty( $attr[ 'columnsAmount' ] ) ? ' columns-' . $attr[ 'columnsAmount' ] : '';
 				   // Query parameters
 		$order = isset( $attr[ 'order' ] ) ? $attr[ 'order' ] : 'desc';
@@ -578,7 +621,7 @@ class WPZOOM_Blocks_Portfolio {
 		// before switching.
 		$show_view_all = ( isset( $attr[ 'showViewAll' ] ) ? $attr[ 'showViewAll' ] : true ) && 'media' !== $source;
 		$view_all = $show_view_all ? '<div class="' . $class . '_view-all">
-			<a href="' . $view_all_link . '" title="' . esc_attr( $view_all_label ) . '" class="wpz-portfolio-button__link">' . $view_all_label . '</a>
+			<a href="' . $view_all_link . '" title="' . esc_attr( $view_all_label ) . '" class="wpz-portfolio-button__link">' . wp_kses_post( $view_all_label ) . '</a>
 		</div>' : '';
 
 		$class_unique     = 'wpzoom-portfolio-' . uniqid( 'block-' );
@@ -618,6 +661,7 @@ class WPZOOM_Blocks_Portfolio {
 				'show_excerpt'          => $show_excerpt,
 				'show_read_more'        => $show_read_more,
 				'show_title'            => $show_title,
+				'overlay_detail'        => $overlay_detail,
 				'show_thumbnail'        => $show_thumbnail,
 				'source'                => $source,
 				'thumbnail_size'        => $thumbnail_size
@@ -653,7 +697,8 @@ class WPZOOM_Blocks_Portfolio {
 		
 		$general_style = '.wpzoom-blocks_portfolio-block.' . $class_unique . ' {' . $general_css . '}';
 		
-		if( isset( $attr['textColor'] ) ) {
+		// '#000' is the attribute's default, not a choice, so it must not hide the text color of the site.
+		if( isset( $attr['textColor'] ) && ! ( $is_neutral && '#000' === $attr['textColor'] ) ) {
 			$general_style .= '.wpzoom-blocks_portfolio-block.' . $class_unique . ' { color:' . self::sanitize_css_value( $attr['textColor'] ) . '}';
 		}
 
@@ -668,21 +713,24 @@ class WPZOOM_Blocks_Portfolio {
 			$filter_color_hover = '.wpzoom-blocks_portfolio-block.' . $class_unique . ' .wpzoom-blocks_portfolio-block_filter ul li a:hover,
 				.wpzoom-blocks_portfolio-block.' . $class_unique . ' .wpzoom-blocks_portfolio-block_filter ul li.current-cat a:hover,
 				.wpzoom-blocks_portfolio-.' . $class_unique . '.layout-list .wpzoom-blocks_portfolio-block_items-list .wpzoom-blocks_portfolio-block_item .wpzoom-blocks_portfolio-block_item-title a:hover {
-					color:' . self::sanitize_css_value( $attr['primaryColor'] ) . ';
+					color:' . ( '' === $attr['primaryColor'] ? 'inherit' : self::sanitize_css_value( $attr['primaryColor'] ) ) . ';
 				}';
 		}
 
 		//Set filter active color
 		if( isset( $attr['filterActiveColor'] ) ) {
-			$filter_color_active = '.wpzoom-blocks_portfolio-block.' . $class_unique . ' .wpzoom-blocks_portfolio-block_filter ul li.current-cat a { color:' . self::sanitize_css_value( $attr['filterActiveColor'] ) . '; }';
+			$filter_color_active = '.wpzoom-blocks_portfolio-block.' . $class_unique . ' .wpzoom-blocks_portfolio-block_filter ul li.current-cat a { color:' . ( '' === $attr['filterActiveColor'] ? 'inherit' : self::sanitize_css_value( $attr['filterActiveColor'] ) ) . '; }';
 		}
 
 		//Set filter default color
 		if( isset( $attr['secondaryColor'] ) ) {
 			$filter_color = '.wpzoom-blocks_portfolio-block.' . $class_unique . ' .wpzoom-blocks_portfolio-block_filter ul li a,
 			.wpzoom-blocks_portfolio-block.' . $class_unique . '.layout-list .wpzoom-blocks_portfolio-block_items-list .wpzoom-blocks_portfolio-block_item .wpzoom-blocks_portfolio-block_item-title a {
-				color:' . self::sanitize_css_value( $attr['secondaryColor'] ) . ';
+				color:' . ( '' === $attr['secondaryColor'] ? 'inherit' : self::sanitize_css_value( $attr['secondaryColor'] ) ) . ';
 			}';
+			if ( '' === $attr['secondaryColor'] ) {
+				$filter_color .= '.wpzoom-blocks_portfolio-block.' . $class_unique . ' .wpzoom-blocks_portfolio-block_filter ul li a { color:color-mix(in srgb, currentColor 62%, transparent); }';
+			}
 		}
 
 		//Set filter alignment
@@ -737,10 +785,10 @@ class WPZOOM_Blocks_Portfolio {
 		}
 
 		//Layout styling
-		if( isset( $attr['layoutBgOpacity'] ) && $attr['layoutBgOpacity'] !== 0.1 ) {
+		if( ! $is_spotlight && isset( $attr['layoutBgOpacity'] ) && $attr['layoutBgOpacity'] !== 0.1 ) {
 			$layout_style = '.wpzoom-blocks_portfolio-block.' . $class_unique . ':not(.layout-list) .wpzoom-blocks_portfolio-block_items-list .wpzoom-blocks_portfolio-block_item .wpzoom-blocks_portfolio-block_item-details { background: rgba(0,0,0,' . floatval( $attr['layoutBgOpacity'] ) . ');}';
 		}
-		if( isset( $attr['layoutBgOpacityHover'] ) && $attr['layoutBgOpacityHover'] !== 0.7 ) {
+		if( ! $is_spotlight && isset( $attr['layoutBgOpacityHover'] ) && $attr['layoutBgOpacityHover'] !== 0.7 ) {
 			$layout_style .= '.wpzoom-blocks_portfolio-block.' . $class_unique . ':not(.layout-list) .wpzoom-blocks_portfolio-block_items-list .wpzoom-blocks_portfolio-block_item.has-cover:not(.lightbox):hover .wpzoom-blocks_portfolio-block_item-details { background: rgba(0,0,0,' . floatval( $attr['layoutBgOpacityHover'] ) . ');}';
 		}
 
@@ -920,12 +968,12 @@ class WPZOOM_Blocks_Portfolio {
 			$mobile_style
 		);
 
-		$preloaderColor = isset( $attr['secondaryColor'] ) ? self::sanitize_css_value( $attr['secondaryColor'] ) : '#0BB4AA';		
+		$preloaderColor = ! empty( $attr['secondaryColor'] ) ? self::sanitize_css_value( $attr['secondaryColor'] ) : 'currentColor';		
 
 		$preloader = '<div class="wpzoom-portfolio-preloader"><svg  width="75" version="1.1" id="L4" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 100 100" enable-background="new 0 0 0 0" xml:space="preserve">
-		  <circle fill="' . $preloaderColor . '" stroke="none" cx="6" cy="50" r="6"><animate attributeName="opacity" dur="1s" values="0;1;0" repeatCount="indefinite" begin="0.1"/></circle>
-		  <circle fill="' . $preloaderColor . '" stroke="none" cx="26" cy="50" r="6"><animate attributeName="opacity" dur="1s" values="0;1;0" repeatCount="indefinite" begin="0.2"/></circle>
-		  <circle fill="' . $preloaderColor . '" stroke="none" cx="46" cy="50" r="6"><animate attributeName="opacity" dur="1s" values="0;1;0" repeatCount="indefinite" begin="0.3"/></circle>
+		  <circle fill="' . esc_attr( $preloaderColor ) . '" stroke="none" cx="6" cy="50" r="6"><animate attributeName="opacity" dur="1s" values="0;1;0" repeatCount="indefinite" begin="0.1"/></circle>
+		  <circle fill="' . esc_attr( $preloaderColor ) . '" stroke="none" cx="26" cy="50" r="6"><animate attributeName="opacity" dur="1s" values="0;1;0" repeatCount="indefinite" begin="0.2"/></circle>
+		  <circle fill="' . esc_attr( $preloaderColor ) . '" stroke="none" cx="46" cy="50" r="6"><animate attributeName="opacity" dur="1s" values="0;1;0" repeatCount="indefinite" begin="0.3"/></circle>
 		</svg></div>';
 
 		if ( get_query_var('paged') ) {
@@ -956,6 +1004,7 @@ class WPZOOM_Blocks_Portfolio {
 			'show_read_more'        => $show_read_more,
 			'show_thumbnail'        => $show_thumbnail,
 			'show_title'            => $show_title,
+			'overlay_detail'        => $overlay_detail,
 			'source'                => $source,
 			'thumbnail_size'        => $thumbnail_size,
 			'total'                 => $this->all_posts
@@ -1010,6 +1059,7 @@ class WPZOOM_Blocks_Portfolio {
 			'show_read_more'        => true,
 			'show_thumbnail'        => true,
 			'show_title'            => false,
+			'overlay_detail'        => '',
 			'source'                => 'portfolio_item',
 			'thumbnail_size'        => 'portfolio_item-thumbnail'
 		);
@@ -1153,7 +1203,7 @@ class WPZOOM_Blocks_Portfolio {
 
 					if( $args[ 'lightbox' ] ) {
 						// Add the lightbox icon
-						$output .= '<a class="mfp-image portfolio-block-popup-video popup_image_icon" href="'. $post_thumbnail_url .'" aria-label="' . $title_attr . '">';
+						$output .= '<a class="mfp-image portfolio-block-popup-video popup_image_icon" href="'. esc_url( $post_thumbnail_url ) .'" aria-label="' . $title_attr . '">';
 						$output .= "<span class='{$class}_lightbox_icon'>
 										<svg xmlns='http://www.w3.org/2000/svg' height='24px' viewBox='0 -960 960 960' width='24px' fill='#fff'><path d='M140-140v-300h60v198.23L718.23-760H520v-60h300v300h-60v-198.23L241.77-200H440v60H140Z'/></svg>
 									</span>";
@@ -1172,6 +1222,14 @@ class WPZOOM_Blocks_Portfolio {
 				// Add a wrapper div around just the portfolio item details (excluding the thumbnail)
 				$output .= isset( $args['show_title'] ) && $args['show_title'] ?  "<div class='{$class}_item-details show-title'>" : "<div class='{$class}_item-details'>";
 
+
+				if ( 'category' === $args['overlay_detail'] && in_array( $args['layout'], array( 'grid', 'masonry' ), true ) ) {
+					$terms = get_the_terms( $id, 'post' === $source ? 'category' : 'portfolio' );
+					$terms = is_array( $terms ) ? wp_list_filter( $terms, array( 'slug' => 'uncategorized' ), 'NOT' ) : array();
+					if ( $terms ) {
+						$output .= "<div class='{$class}_item-detail'>" . esc_html( implode( ', ', wp_list_pluck( $terms, 'name' ) ) ) . '</div>';
+					}
+				}
 
 				// Add the portfolio item title to the output
 				$output .= "<h3 class='{$class}_item-title'><a href='$permalink' title='$title_attr' rel='bookmark'>$title</a></h3>";
@@ -1492,6 +1550,38 @@ class WPZOOM_Blocks_Portfolio {
 	}
 
 	/**
+	 * The iframe in an embed code, and nothing else: no scripts, no event handlers, no other HTML.
+	 *
+	 * @param  mixed  $html Embed code from a video service.
+	 * @return string
+	 */
+	private static function embed_iframe( $html ) {
+		if ( ! is_string( $html ) || ! preg_match( '/<iframe\s[^>]*>/i', $html, $iframe ) ) {
+			return '';
+		}
+
+		$iframe = wp_kses(
+			$iframe[0] . '</iframe>', // without the closing tag wp_kses() may drop it
+			array(
+				'iframe' => array(
+					'src'             => true,
+					'width'           => true,
+					'height'          => true,
+					'title'           => true,
+					'frameborder'     => true,
+					'allow'           => true,
+					'allowfullscreen' => true,
+					'referrerpolicy'  => true,
+					'loading'         => true,
+				),
+			),
+			array( 'http', 'https' )
+		);
+
+		return false === stripos( $iframe, ' src=' ) ? '' : $iframe;
+	}
+
+	/**
 	 * Returns an HTML embed code for a given video URL.
 	 *
 	 * @access public
@@ -1522,14 +1612,15 @@ class WPZOOM_Blocks_Portfolio {
 			}
 			// Otherwise it is a url from an external service...
 			else {
-				// Try to get the video data for the given url
-				$data = _wp_oembed_get_object()->get_data( $url );
+				// Try to get the video data for the given url. Only from the services WordPress knows: the answer is HTML,
+				// and with discovery any website could send it.
+				$data = _wp_oembed_get_object()->get_data( $url, array( 'discover' => false ) );
 
 				// As long as we got back valid data...
 				if ( false !== $data && isset( $data->provider_name ) ) {
 					// Determine the service the video is from and the html embed code
 					$service = strtolower( trim( $data->provider_name ) );
-					$html = isset( $data->html ) ? $data->html : '';
+					$html = isset( $data->html ) ? self::embed_iframe( $data->html ) : '';
 
 					// As long as there is an embed code...
 					if ( ! empty( $html ) ) {

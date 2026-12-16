@@ -53,7 +53,7 @@
 		return el( 'svg', { viewBox: '0 0 24 24', fill: filled ? 'currentColor' : 'none', stroke: filled ? 'none' : 'currentColor', strokeWidth: 1.8, 'aria-hidden': true }, el( 'path', { d: d } ) );
 	}
 
-	/** The same picture as the road still, driving. Plays while `playing`, always from the start. */
+	/** The sunrise still, moving. Plays while `playing`, always from the start. */
 	function Clip( props ) {
 		var video = useRef( null );
 		useEffect( function () {
@@ -72,7 +72,7 @@
 				started.catch( function () {} ); // the still stays
 			}
 		}, [ props.playing ] );
-		return el( 'video', { ref: video, className: 'wpzp-clip', src: cfg.images + 'road.mp4', muted: true, loop: true, playsInline: true, preload: 'none', tabIndex: -1, 'aria-hidden': true } );
+		return el( 'video', { ref: video, className: 'wpzp-clip', src: cfg.images + 'sunrise.mp4', muted: true, loop: true, playsInline: true, preload: 'none', tabIndex: -1, 'aria-hidden': true } );
 	}
 
 	var PLAY = 'M8 5.5v13l10.5-6.5z';
@@ -81,7 +81,7 @@
 	function Picture( props ) {
 		var hover = 'hover' === props.video;
 		return el( 'div', { className: 'wpzp-screen is-' + props.video, 'aria-hidden': true },
-			el( 'div', { className: 'wpzp-grid' }, [ hover ? 'boxing' : 'road', hover ? 'road' : 'boxing', 'dance', 'concert', 'walk', 'fog' ].map( function ( name, i ) {
+			el( 'div', { className: 'wpzp-grid' }, [ hover ? 'boxing' : 'sunrise', hover ? 'sunrise' : 'boxing', 'dance', 'concert', 'rider', 'fog' ].map( function ( name, i ) {
 				return el( 'div', { key: name, className: 'wpzp-tile' + ( 1 === i ? ' is-hot' : '' ) }, still( name ), hover && 1 === i && el( Clip, { playing: true } ) );
 			} ) ),
 			! hover && el( 'div', { className: 'wpzp-player' },
@@ -105,7 +105,7 @@
 	/** Five hosted videos, the last one just being uploaded. */
 	function Library() {
 		return el( 'div', { className: 'wpzp-screen is-hosting', 'aria-hidden': true },
-			el( 'div', { className: 'wpzp-library' }, [ [ 'dance', '3:15' ], [ 'boxing', '1:48' ], [ 'concert', '4:02' ], [ 'road', '0:58' ], [ 'walk', '2:20' ] ].map( function ( v, i ) {
+			el( 'div', { className: 'wpzp-library' }, [ [ 'dance', '3:15' ], [ 'boxing', '1:48' ], [ 'concert', '4:02' ], [ 'sunrise', '0:58' ], [ 'rider', '2:20' ] ].map( function ( v, i ) {
 				return el( 'div', { key: v[ 0 ], className: 'wpzp-tile' }, still( v[ 0 ] ),
 					0 === i && el( 'span', { className: 'wpzp-play' }, icon( PLAY, true ) ),
 					el( 'span', { className: 'wpzp-length' }, v[ 1 ] ),
@@ -161,7 +161,7 @@
 					out();
 					open[ 1 ]( name );
 				} },
-					'hosting' === name ? logo() : still( 'lightbox' === name ? 'boxing' : 'road' ),
+					'hosting' === name ? logo() : still( 'lightbox' === name ? 'boxing' : 'sunrise' ),
 					'hover' === name && el( Clip, { playing: name === playing[ 0 ] } ),
 					el( 'span', { className: 'wpzp-row__text' }, el( 'strong', null, cfg.videos[ name ].title ), el( 'span', null, cfg.videos[ name ].short ) ),
 					'lightbox' === name && icon( PLAY, true )

@@ -31,6 +31,12 @@
 	object-position: 50% 55%;
 }
 
+/* The sun is near the top. */
+.wpzp-still.is-sunrise,
+.wpzp-clip {
+	object-position: 45% 20%;
+}
+
 .wpzp-still.is-boxing {
 	object-position: 62% 30%;
 }
@@ -334,7 +340,6 @@
 }
 
 .wpzp-screen.is-hover .wpzp-clip {
-	object-position: 30% 50%;
 	animation-name: wpzp-hot;
 }
 

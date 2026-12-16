@@ -247,7 +247,8 @@ if ( ! class_exists( 'WPZOOM_Portfolio_Custom_Posts' ) ) {
                 'show_in_rest'      => true,
                 'type'              => 'string',
                 'single'            => true,
-                'sanitize_callback' => 'sanitize_text_field',
+                // In a closure: sanitize callbacks also get the meta key, which esc_url_raw() would take as its protocols.
+                'sanitize_callback' => function ( $value ) { return esc_url_raw( trim( (string) $value ) ); },
                 'auth_callback'     => function () { return current_user_can( 'edit_posts' ); }
             ) );
 

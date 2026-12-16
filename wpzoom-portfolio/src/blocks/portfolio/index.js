@@ -14,7 +14,6 @@ import {
 	BaseControl,
 	Button,
 	ButtonGroup,
-	Disabled,
 	HorizontalRule,
 	PanelBody,
 	Placeholder,
@@ -32,6 +31,7 @@ import {
 } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 import { useState, useEffect } from '@wordpress/element';
+import { applyFilters } from '@wordpress/hooks';
 import { __, _n, sprintf} from '@wordpress/i18n';
 import { groupBy } from 'lodash';
 import ServerSideRender from '@wordpress/server-side-render';
@@ -39,10 +39,6 @@ import ServerSideRender from '@wordpress/server-side-render';
 /**
  * Internal dependencies
  */
-import {
-	blockColors,
-	secondaryColors
-} from './colors-palette';
 import fontFamilies from './fonts';
 import {
 	textTransformOptions,
@@ -53,11 +49,14 @@ import {
 	borderStyleOptions
 } from './style-settings.js';
 import {
-	colorIcon,
-	fieldsIcon,
+	buttonsIcon,
+	clickIcon,
+	contentIcon,
 	filterIcon,
+	itemsIcon,
 	layoutIcon,
-	settingsIcon,
+	overlayIcon,
+	titleIcon,
 	shortcodeIcon,
 	layoutColumnsIcon,
 	layoutOverlayIcon,
@@ -73,8 +72,30 @@ import {
 const {
     setting_options,
 	is_pro,
-	plugin_url
+	plugin_url,
+	project_modal
 } = wpzoomPortfolioBlock;
+
+// Tells PRO that its play icon has a place in the Click & Lightbox panel (a PRO older than this adds its own panel).
+wpzoomPortfolioBlock.lightboxControls = true;
+
+// What a click on a PRO option shows in the free version.
+const PRO_PREVIEWS = {
+	eccentric: {
+		title: __( 'Unlock the Eccentric Layout', 'wpzoom-portfolio' ),
+		image: 'eccentric-preview.jpg',
+		alt: __( 'Eccentric Layout Preview', 'wpzoom-portfolio' ),
+		text: __( 'The Eccentric layout is a PRO feature. Upgrade to WPZOOM Portfolio PRO to unlock it, along with video portfolios, hover effects and more.', 'wpzoom-portfolio' ),
+		campaign: 'eccentric-layout'
+	},
+	modal: {
+		title: __( 'Open Projects in a Modal', 'wpzoom-portfolio' ),
+		image: 'project-modal-preview.jpg',
+		alt: __( 'A project open in a modal', 'wpzoom-portfolio' ),
+		text: __( 'With WPZOOM Portfolio PRO, projects open over your portfolio without a page load: the video at the top, the details and content below, and Previous / Next to browse. It works with any theme.', 'wpzoom-portfolio' ),
+		campaign: 'project-modal'
+	}
+};
 
 function buildTermsTree( flatTerms ) {
 	const flatTermsWithParentAndChildren = flatTerms.map( ( term ) => {
@@ -151,7 +172,7 @@ function PortfolioEdit( { attributes, setAttributes } ) {
 	} );
 
 	const [ imageSizes, setImageSizes ] = useState( [] );
-	const [ showProModal, setShowProModal ] = useState( false );
+	const [ showProModal, setShowProModal ] = useState( '' );
 
 	useEffect( () => {
 		let isMounted = true;
@@ -181,7 +202,7 @@ function PortfolioEdit( { attributes, setAttributes } ) {
 			lightboxCaption, order, orderBy, readMoreLabel, showAuthor, showCategoryFilter, enableAjaxLoading, showDate,
 			showExcerpt, showReadMore, showThumbnail, showViewAll, source, thumbnailSize, viewAllLabel, viewAllLink, primaryColor, secondaryColor, filterActiveColor, filterAlignment, filterFontSize, filterFontFamily, filterTextTransform, filterLetterSpacing, filterFontWeight, postTitleFontSize, postTitleFontSizeMobile,
 			postTitleTextTransform, postTitleLetterSpacing, postTitleFontFamily, postTitleFontWeight, postTitleLineHeight, postTitleColor, postHoverTitleColor, btnTextColor, btnHoverTextColor, btnBgColor, btnHoverBgColor, btnFontFamily, btnFontSize, btnTextTransform, btnLetterSpacing, btnBorder, btnBorderStyle, btnBorderWidth,
-			btnBorderColor, btnHoverBorderColor, btnBorderRadius, itemBorderRadius, showTitle, hideTitleOnHover, showTitleOnHover, alwaysPlayBackgroundVideo, layoutBgOpacity, layoutBgOpacityHover, showCategory, eccentricDarkMode, entireItemClickable, entireItemAction, mediaImages, mediaAspectRatio, albumLightbox } = attributes;
+			btnBorderColor, btnHoverBorderColor, btnBorderRadius, itemBorderRadius, showTitle, hoverStyle, overlayTitlePosition, overlayDetail, hideTitleOnHover, showTitleOnHover, alwaysPlayBackgroundVideo, layoutBgOpacity, layoutBgOpacityHover, showCategory, eccentricDarkMode, entireItemClickable, entireItemAction, mediaImages, mediaAspectRatio, albumLightbox } = attributes;
 
 	// Static images selected for the "media" Portfolio Items Source.
 	const images = Array.isArray( mediaImages ) ? mediaImages : [];
@@ -263,7 +284,22 @@ function PortfolioEdit( { attributes, setAttributes } ) {
 	const termsTree = buildTermsTree( taxonomyList );
 	const catTree   = buildTermsTree( categoriesList );
 
-	let fields = <>
+	const titlePositions = [
+		{ value: 'top-left', label: __( 'Top Left', 'wpzoom-portfolio' ) },
+		{ value: 'top-center', label: __( 'Top Center', 'wpzoom-portfolio' ) },
+		{ value: 'top-right', label: __( 'Top Right', 'wpzoom-portfolio' ) },
+		{ value: 'center-left', label: __( 'Center Left', 'wpzoom-portfolio' ) },
+		{ value: 'center', label: __( 'Center', 'wpzoom-portfolio' ) },
+		{ value: 'center-right', label: __( 'Center Right', 'wpzoom-portfolio' ) },
+		{ value: 'bottom-left', label: __( 'Bottom Left', 'wpzoom-portfolio' ) },
+		{ value: 'bottom-center', label: __( 'Bottom Center', 'wpzoom-portfolio' ) },
+		{ value: 'bottom-right', label: __( 'Bottom Right', 'wpzoom-portfolio' ) }
+	];
+
+	// Titles over the picture, instead of details below it.
+	const isOverlay = 'grid' === layout || 'masonry' === layout;
+
+	const fields = <>
 		{ 'eccentric' == layout &&
 			<ToggleControl
 				label={ __( 'Show Category', 'wpzoom-portfolio' ) }
@@ -272,17 +308,12 @@ function PortfolioEdit( { attributes, setAttributes } ) {
 			/>
 		}
 
-		<HorizontalRule />
-
 		{ 'eccentric' !== layout &&
 			<ToggleControl
 				label={ __( 'Show Author', 'wpzoom-portfolio' ) }
 				checked={ showAuthor }
 				onChange={ ( value ) => setAttributes( { showAuthor: value } ) }
 			/>
-		}
-		{ 'eccentric' !== layout &&
-			<HorizontalRule />
 		}
 
 		{ 'eccentric' !== layout &&
@@ -292,17 +323,12 @@ function PortfolioEdit( { attributes, setAttributes } ) {
 				onChange={ ( value ) => setAttributes( { showDate: value } ) }
 			/>
 		}
-		{ 'eccentric' !== layout &&
-			<HorizontalRule />
-		}
 
 		<ToggleControl
 			label={ __( 'Show Excerpt', 'wpzoom-portfolio' ) }
 			checked={ showExcerpt }
 			onChange={ ( value ) => setAttributes( { showExcerpt: value } ) }
 		/>
-
-		<HorizontalRule />
 
 		<ToggleControl
 			label={ __( 'Show Read More Button', 'wpzoom-portfolio' ) }
@@ -318,12 +344,6 @@ function PortfolioEdit( { attributes, setAttributes } ) {
 			/>
 		}
 	</>;
-
-	if ( 'list' != layout && 'eccentric' != layout ) {
-		fields = <Disabled>{ fields }</Disabled>;
-	}
-
-	const sectionOpen = true;
 
 	let customPosts = [
 		{
@@ -351,7 +371,7 @@ function PortfolioEdit( { attributes, setAttributes } ) {
 		<>
 			<InspectorControls group="settings">
 				{ 'portfolio_layout' == post_type && (
-					<PanelBody icon={ shortcodeIcon } title={ __( 'Shortcode', 'wpzoom-portfolio' ) } initialOpen={ sectionOpen } className="wpzb-settings-panel">
+					<PanelBody icon={ shortcodeIcon } title={ __( 'Shortcode', 'wpzoom-portfolio' ) } initialOpen={ true } className="wpzb-settings-panel">
 						<p>{ __( 'To output this custom layout you can use the following shortcode:', 'wpzoom-portfolio' ) }</p>
 						<p>
 							{ __( 'Layout:', 'wpzoom-portfolio' ) }
@@ -372,15 +392,15 @@ function PortfolioEdit( { attributes, setAttributes } ) {
 						</p>
 					</PanelBody>
 				)}
-				<PanelBody icon={ filterIcon } title={ __( 'Filtering', 'wpzoom-portfolio' ) } initialOpen={ sectionOpen } className="wpzb-settings-panel">
+					<PanelBody icon={ contentIcon } title={ __( 'Content', 'wpzoom-portfolio' ) } initialOpen={ true } className="wpzb-settings-panel">
 						<BaseControl
 							className="wpzb-source-type-control"
-							label={ __( 'Portfolio Items Source', 'wpzoom-portfolio' ) }
+							label={ __( 'Source', 'wpzoom-portfolio' ) }
 						>
 							<div
 								className="wpzb-source-type"
 								role="radiogroup"
-								aria-label={ __( 'Portfolio Items Source', 'wpzoom-portfolio' ) }
+								aria-label={ __( 'Source', 'wpzoom-portfolio' ) }
 							>
 								{ [
 									{ value: 'posts', label: __( 'Custom Posts', 'wpzoom-portfolio' ), icon: sourcePostsIcon },
@@ -553,24 +573,10 @@ function PortfolioEdit( { attributes, setAttributes } ) {
 							max={ 100 }
 							required
 						/>
-						{ layout !== 'masonry' && ( 'portfolio_item' === source || 'post' === source ) &&
-						<ToggleControl
-							label={ __( 'Show Category Filter at the Top', 'wpzoom-portfolio' ) }
-							checked={ showCategoryFilter }
-							onChange={ ( value ) => setAttributes( { showCategoryFilter: value } ) }
-						/>
-						}
-						{ ( 'portfolio_item' === source || 'post' === source ) && showCategoryFilter && <ToggleControl
-							label={ __( 'Load Dynamically New Posts in Each Category', 'wpzoom-portfolio' ) }
-							checked={ enableAjaxLoading }
-							help={ __( 'This option will try to display the same number of posts in each category as it\'s configured in the Number of Posts option above.', 'wpzoom-portfolio' ) }
-							onChange={ ( value ) => setAttributes( { enableAjaxLoading: value } ) }
-						/>
-						}
 
 						</> ) }
 					</PanelBody>
-					<PanelBody icon={ layoutIcon } title={ __( 'Layout', 'wpzoom-portfolio' ) } initialOpen={ sectionOpen } className="wpzb-settings-panel">
+					<PanelBody icon={ layoutIcon } title={ __( 'Layout', 'wpzoom-portfolio' ) } initialOpen={ true } className="wpzb-settings-panel">
 						<div className="wpzb-layout-options">
 							<BaseControl
 								className="wpzb-layout-type-control"
@@ -604,7 +610,7 @@ function PortfolioEdit( { attributes, setAttributes } ) {
 												].filter( Boolean ).join( ' ' ) }
 												onClick={ () => {
 													if ( isLocked ) {
-														setShowProModal( true );
+														setShowProModal( 'eccentric' );
 													} else {
 														setAttributes( { layout: option.value } );
 													}
@@ -642,34 +648,6 @@ function PortfolioEdit( { attributes, setAttributes } ) {
 							/>
 						) }
 
-						{ showProModal && (
-							<Modal
-								title={ __( 'Unlock the Eccentric Layout', 'wpzoom-portfolio' ) }
-								onRequestClose={ () => setShowProModal( false ) }
-								className="wpzb-pro-modal"
-							>
-								<img
-									src={ plugin_url + 'assets/images/eccentric-preview.jpg' }
-									alt={ __( 'Eccentric Layout Preview', 'wpzoom-portfolio' ) }
-									className="wpzb-pro-modal__preview"
-								/>
-								<p className="wpzb-pro-modal__description">
-									{ __( 'The Eccentric layout is a PRO feature. Upgrade to WPZOOM Portfolio PRO to unlock it, along with video portfolios, hover effects and more.', 'wpzoom-portfolio' ) }
-								</p>
-								<div className="wpzb-pro-modal__actions">
-									<Button
-										variant="primary"
-										href="https://www.wpzoom.com/plugins/portfolio-pro/?utm_source=wpadmin&utm_medium=portfolio-free&utm_campaign=eccentric-layout"
-										target="_blank"
-										rel="noopener noreferrer"
-										__next40pxDefaultSize
-									>
-										{ __( 'Upgrade to PRO', 'wpzoom-portfolio' ) }
-									</Button>
-								</div>
-							</Modal>
-						) }
-
 						{ layout == 'eccentric' &&
 							<ToggleControl
 								label={ __( 'Dark Mode', 'wpzoom-portfolio' ) }
@@ -681,7 +659,7 @@ function PortfolioEdit( { attributes, setAttributes } ) {
 
 						{ layout == 'list' &&
 							<RangeControl
-								label={ __( 'Amount of Columns', 'wpzoom-portfolio' ) }
+								label={ __( 'Columns', 'wpzoom-portfolio' ) }
 								max={ 4 }
 								min={ 1 }
 								onChange={ ( value ) => setAttributes( { columnsAmount: value } ) }
@@ -691,7 +669,7 @@ function PortfolioEdit( { attributes, setAttributes } ) {
 
 						{ ( layout == 'grid' || layout == 'masonry' ) &&
 							<RangeControl
-								label={ __( 'Amount of Columns', 'wpzoom-portfolio' ) }
+								label={ __( 'Columns', 'wpzoom-portfolio' ) }
 								max={ 6 }
 								min={ 1 }
 								onChange={ ( value ) => setAttributes( { columnsAmount: value } ) }
@@ -701,7 +679,7 @@ function PortfolioEdit( { attributes, setAttributes } ) {
 
 						{ ( layout == 'grid' || layout == 'masonry' ) &&
 							<RangeControl
-								label={ __( 'Columns Gap', 'wpzoom-portfolio' ) }
+								label={ __( 'Gap', 'wpzoom-portfolio' ) }
 								max={ 100 }
 								min={ 0 }
 								onChange={ ( value ) => setAttributes( { columnsGap: value } ) }
@@ -711,8 +689,8 @@ function PortfolioEdit( { attributes, setAttributes } ) {
 
 						{ ( layout == 'grid' || layout == 'masonry' ) &&
 							<RangeControl
-								label={ __( 'Item Border Radius', 'wpzoom-portfolio' ) }
-								help={ __( 'Rounds the corners of portfolio items in the grid (overlay) and masonry layouts.', 'wpzoom-portfolio' ) }
+								label={ __( 'Rounded Corners', 'wpzoom-portfolio' ) }
+								help={ __( 'For the Overlay and Masonry layouts.', 'wpzoom-portfolio' ) }
 								max={ 100 }
 								min={ 0 }
 								onChange={ ( value ) => setAttributes( { itemBorderRadius: value } ) }
@@ -721,6 +699,243 @@ function PortfolioEdit( { attributes, setAttributes } ) {
 						}
 
 						{ 'media' !== source && ( <>
+						{ showThumbnail && layout !== 'masonry' &&
+							<SelectControl
+								__next40pxDefaultSize
+								label={ __( 'Thumbnail Size', 'wpzoom-portfolio' ) }
+								value={ thumbnailSize }
+								options={ imageSizes }
+								onChange={ ( value ) => setAttributes( { thumbnailSize: value } ) }
+							/>
+						}
+						</> ) }
+					</PanelBody>
+					{ ( 'media' !== source || isOverlay ) && (
+					<PanelBody icon={ itemsIcon } title={ __( 'Items', 'wpzoom-portfolio' ) } initialOpen={ false } className="wpzb-settings-panel">
+						{ ( layout == 'grid' || layout == 'masonry' ) &&
+							<BaseControl
+								className="wpzb-hover-style-control"
+								label={ __( 'Hover Style', 'wpzoom-portfolio' ) }
+							>
+								<div
+									className="wpzb-hover-style"
+									role="radiogroup"
+									aria-label={ __( 'Hover Style', 'wpzoom-portfolio' ) }
+								>
+									{ [
+										{ value: 'spotlight', label: __( 'Spotlight', 'wpzoom-portfolio' ),    image: 'spotlight.jpg' },
+										{ value: '',          label: __( 'Dark Overlay', 'wpzoom-portfolio' ), image: 'overlay.jpg' }
+									].map( ( option ) => {
+										const isSelected = ( hoverStyle || '' ) === option.value;
+
+										return (
+											<button
+												key={ option.image }
+												type="button"
+												role="radio"
+												aria-checked={ isSelected }
+												className={ 'wpzb-hover-style__option' + ( isSelected ? ' is-selected' : '' ) }
+												onClick={ () => setAttributes( { hoverStyle: option.value } ) }
+											>
+												<img
+													src={ plugin_url + 'assets/admin/images/hover-style/' + option.image }
+													width="140"
+													height="94"
+													alt=""
+												/>
+												<span>{ option.label }</span>
+											</button>
+										);
+									} ) }
+								</div>
+							</BaseControl>
+						}
+
+						{ 'media' !== source && ( <>
+						{ ( layout == 'grid' || layout == 'masonry' ) && <ToggleControl
+							label={ __( 'Show Title', 'wpzoom-portfolio' ) }
+							checked={ showTitle }
+							onChange={ ( value ) => setAttributes( { showTitle: value } ) }
+						/> }
+						{ ( layout == 'grid' || layout == 'masonry' ) && showTitle && <ToggleControl
+							label={ __( 'Hide Title on Hover', 'wpzoom-portfolio' ) }
+							help={ __( 'Reveal the clean image (or hover video) by fading the title overlay out on hover.', 'wpzoom-portfolio' ) }
+							checked={ hideTitleOnHover }
+							onChange={ ( value ) => setAttributes( { hideTitleOnHover: value } ) }
+						/> }
+						</> ) }
+						{ 'media' === source && ( <>
+						<ToggleControl
+							label={ __( 'Show Title', 'wpzoom-portfolio' ) }
+							help={ __( 'Display each image’s title. Turn off to hide the title completely.', 'wpzoom-portfolio' ) }
+							checked={ showTitle }
+							onChange={ ( value ) => setAttributes( { showTitle: value } ) }
+						/>
+						{ showTitle && <ToggleControl
+							label={ __( 'Show Title on Hover', 'wpzoom-portfolio' ) }
+							help={ __( 'Reveal the title only when hovering an item, instead of keeping it always visible.', 'wpzoom-portfolio' ) }
+							checked={ showTitleOnHover }
+							onChange={ ( value ) => setAttributes( { showTitleOnHover: value } ) }
+						/> }
+						</> ) }
+
+						{ ( layout == 'grid' || layout == 'masonry' ) &&
+							<BaseControl
+								className="wpzb-title-position-control"
+								label={ __( 'Title Position', 'wpzoom-portfolio' ) }
+							>
+								<div
+									className="wpzb-title-position"
+									role="radiogroup"
+									aria-label={ __( 'Title Position', 'wpzoom-portfolio' ) }
+								>
+									{ titlePositions.map( ( option ) => {
+										// The place that belongs to the hover style is stored as empty, so it follows the style.
+										const ownPlace   = 'spotlight' === hoverStyle ? 'bottom-left' : 'center';
+										const isSelected = ( overlayTitlePosition || ownPlace ) === option.value;
+
+										return (
+											<button
+												key={ option.value }
+												type="button"
+												role="radio"
+												aria-checked={ isSelected }
+												aria-label={ option.label }
+												title={ option.label }
+												className={ 'wpzb-title-position__option' + ( isSelected ? ' is-selected' : '' ) }
+												onClick={ () => setAttributes( { overlayTitlePosition: ownPlace === option.value ? '' : option.value } ) }
+											/>
+										);
+									} ) }
+								</div>
+							</BaseControl>
+						}
+
+						{ ( layout == 'grid' || layout == 'masonry' ) && 'media' !== source &&
+							<SelectControl
+								__next40pxDefaultSize
+								label={ __( 'Above the Title', 'wpzoom-portfolio' ) }
+								value={ overlayDetail || '' }
+								options={ [
+									{ value: '', label: __( 'Nothing', 'wpzoom-portfolio' ) },
+									{ value: 'category', label: __( 'Category', 'wpzoom-portfolio' ) },
+									...( isPro && 'portfolio_item' === source ? [
+										{ value: 'client', label: __( 'Client', 'wpzoom-portfolio' ) },
+										{ value: 'director', label: __( 'Director', 'wpzoom-portfolio' ) },
+										{ value: 'year', label: __( 'Year', 'wpzoom-portfolio' ) }
+									] : [] )
+								] }
+								onChange={ ( value ) => setAttributes( { overlayDetail: value } ) }
+							/>
+						}
+
+						{ 'media' !== source && ( <>
+						{ layout !== 'masonry' &&
+							<ToggleControl
+								label={ __( 'Show Thumbnail', 'wpzoom-portfolio' ) }
+								checked={ showThumbnail }
+								onChange={ ( value ) => setAttributes( { showThumbnail: value } ) }
+							/>
+						}
+						{ ! isOverlay && fields }
+						{ isPro && ( layout == 'grid' || layout == 'masonry' ) && <ToggleControl
+							label={ __( 'Autoplay Video Previews', 'wpzoom-portfolio' ) }
+							help={ __( 'Play the hover videos right away, without waiting for the pointer.', 'wpzoom-portfolio' ) }
+							checked={ alwaysPlayBackgroundVideo }
+							onChange={ ( value ) => setAttributes( { alwaysPlayBackgroundVideo: value } ) }
+						/> }
+						</> ) }
+					</PanelBody>
+					) }
+					{ 'eccentric' !== layout && (
+					<PanelBody icon={ clickIcon } title={ __( 'Click & Lightbox', 'wpzoom-portfolio' ) } initialOpen={ false } className="wpzb-settings-panel">
+						{ project_modal && 'portfolio_item' === source &&
+							<BaseControl
+								className="wpzb-project-modal-control"
+								label={ <>
+									{ __( 'Projects Open', 'wpzoom-portfolio' ) }
+									{ project_modal.locked && <span className="wpzb-inline-pro-badge">{ __( 'PRO', 'wpzoom-portfolio' ) }</span> }
+								</> }
+							>
+								{ project_modal.locked ? (
+									<Button variant="link" onClick={ () => setShowProModal( 'modal' ) }>
+										{ __( 'See how they open in a modal', 'wpzoom-portfolio' ) }
+									</Button>
+								) : (
+									<p>
+										{ project_modal.style ? __( 'In a modal, over this page.', 'wpzoom-portfolio' ) : __( 'As a page, in your theme’s design.', 'wpzoom-portfolio' ) }
+										{ ' ' }
+										{ project_modal.url && <a href={ project_modal.url } target="_blank" rel="noreferrer">{ project_modal.style ? __( 'Change', 'wpzoom-portfolio' ) : __( 'Open them in a modal', 'wpzoom-portfolio' ) }</a> }
+									</p>
+								) }
+							</BaseControl>
+						}
+						<ToggleControl
+							label={ __( 'Open in Lightbox', 'wpzoom-portfolio' ) }
+							checked={ lightbox }
+							onChange={ ( value ) => setAttributes( { lightbox: value } ) }
+						/>
+						{ lightbox &&
+							<ToggleControl
+								label={ __( 'Show Lightbox Caption', 'wpzoom-portfolio' ) }
+								checked={ lightboxCaption }
+								onChange={ ( value ) => setAttributes( { lightboxCaption: value } ) }
+							/>
+						}
+						{ ( 'grid' === layout || 'masonry' === layout ) &&
+							<ToggleControl
+								label={ __( 'Whole Item Is Clickable', 'wpzoom-portfolio' ) }
+								help={ __( 'A click anywhere on the item counts, not only on the title.', 'wpzoom-portfolio' ) }
+								checked={ entireItemClickable }
+								onChange={ ( value ) => setAttributes( { entireItemClickable: value } ) }
+							/>
+						}
+						{ entireItemClickable && lightbox && 'media' !== source && ( 'grid' === layout || 'masonry' === layout ) &&
+							<SelectControl
+								__next40pxDefaultSize
+								label={ __( 'On Item Click', 'wpzoom-portfolio' ) }
+								value={ entireItemAction }
+								options={ [
+									{ label: project_modal && project_modal.style ? __( 'Open the Project in a Modal', 'wpzoom-portfolio' ) : __( 'Open Single Portfolio Page', 'wpzoom-portfolio' ), value: 'link' },
+									{ label: __( 'Open Lightbox', 'wpzoom-portfolio' ), value: 'lightbox' },
+								] }
+								help={ __( 'Choose what happens when clicking anywhere on the item.', 'wpzoom-portfolio' ) }
+								onChange={ ( value ) => setAttributes( { entireItemAction: value } ) }
+							/>
+						}
+						{ isPro && 'media' !== source &&
+							<ToggleControl
+								label={ <>
+									{ __( 'Open Album in Lightbox', 'wpzoom-portfolio' ) }
+									<span className="wpzb-new-badge">{ __( 'New', 'wpzoom-portfolio' ) }</span>
+								</> }
+								help={ __( 'When a portfolio item has album images set, show an album icon that opens them in a lightbox gallery.', 'wpzoom-portfolio' ) }
+								checked={ albumLightbox }
+								onChange={ ( value ) => setAttributes( { albumLightbox: value } ) }
+							/>
+						}
+						{ /* PRO adds the play icon here. */ }
+						{ applyFilters( 'wpzoomPortfolio.lightboxControls', null, { attributes, setAttributes } ) }
+					</PanelBody>
+					) }
+					{ 'media' !== source && (
+					<PanelBody icon={ filterIcon } title={ __( 'Filter & View All', 'wpzoom-portfolio' ) } initialOpen={ false } className="wpzb-settings-panel">
+						{ ( 'portfolio_item' === source || 'post' === source ) &&
+						<ToggleControl
+							label={ __( 'Category Filter', 'wpzoom-portfolio' ) }
+							help={ __( 'Show the categories above the items, so visitors can filter them.', 'wpzoom-portfolio' ) }
+							checked={ showCategoryFilter }
+							onChange={ ( value ) => setAttributes( { showCategoryFilter: value } ) }
+						/>
+						}
+						{ ( 'portfolio_item' === source || 'post' === source ) && showCategoryFilter && <ToggleControl
+							label={ __( 'Load Items per Category', 'wpzoom-portfolio' ) }
+							checked={ enableAjaxLoading }
+							help={ __( 'Fill each category up to the Number of Items set under Content.', 'wpzoom-portfolio' ) }
+							onChange={ ( value ) => setAttributes( { enableAjaxLoading: value } ) }
+						/>
+						}
+
 						<ToggleControl
 							label={ __( 'Show View All Button', 'wpzoom-portfolio' ) }
 							checked={ showViewAll }
@@ -743,130 +958,54 @@ function PortfolioEdit( { attributes, setAttributes } ) {
 								onChange={ ( value ) => setAttributes( { viewAllLink: value } ) }
 							/>
 						}
-						</> ) }
-					</PanelBody>
-					{ 'media' !== source && (
-					<PanelBody icon={ fieldsIcon } title={ __( 'Fields', 'wpzoom-portfolio' ) } initialOpen={ sectionOpen } className="wpzb-settings-panel">
-						{ layout !== 'masonry' &&
-							<ToggleControl
-								label={ __( 'Show Thumbnail', 'wpzoom-portfolio' ) }
-								checked={ showThumbnail }
-								onChange={ ( value ) => setAttributes( { showThumbnail: value } ) }
-							/>
-						}
-						{ showThumbnail && layout !== 'masonry' &&
-							<SelectControl
-								__next40pxDefaultSize
-								label={ __( 'Thumbnail Size', 'wpzoom-portfolio' ) }
-								value={ thumbnailSize }
-								options={ imageSizes }
-								onChange={ ( value ) => setAttributes( { thumbnailSize: value } ) }
-							/>
-						}
-						<HorizontalRule />
-						{ ( layout == 'grid' || layout == 'masonry' ) && <ToggleControl
-							label={ __( 'Show Title', 'wpzoom-portfolio' ) }
-							checked={ showTitle }
-							onChange={ ( value ) => setAttributes( { showTitle: value } ) }
-						/> }
-						{ ( layout == 'grid' || layout == 'masonry' ) && showTitle && <ToggleControl
-							label={ __( 'Hide Title on Hover', 'wpzoom-portfolio' ) }
-							help={ __( 'Reveal the clean image (or hover video) by fading the title overlay out on hover.', 'wpzoom-portfolio' ) }
-							checked={ hideTitleOnHover }
-							onChange={ ( value ) => setAttributes( { hideTitleOnHover: value } ) }
-						/> }
-						{ isPro && ( layout == 'grid' || layout == 'masonry' ) && <ToggleControl
-							label={ __( 'Always Play Video Background', 'wpzoom-portfolio' ) }
-							help={ __( 'Autoplay the hover-video on every item right away, instead of waiting for the visitor to hover. Mirrors the Inspiro theme’s portfolio behaviour. Requires items configured with a background video.', 'wpzoom-portfolio' ) }
-							checked={ alwaysPlayBackgroundVideo }
-							onChange={ ( value ) => setAttributes( { alwaysPlayBackgroundVideo: value } ) }
-						/> }
-						{ fields }
 					</PanelBody>
 					) }
-					{ 'media' === source && ( layout == 'grid' || layout == 'masonry' ) && (
-					<PanelBody icon={ fieldsIcon } title={ __( 'Fields', 'wpzoom-portfolio' ) } initialOpen={ sectionOpen } className="wpzb-settings-panel">
-						<ToggleControl
-							label={ __( 'Show Title', 'wpzoom-portfolio' ) }
-							help={ __( 'Display each image’s title. Turn off to hide the title completely.', 'wpzoom-portfolio' ) }
-							checked={ showTitle }
-							onChange={ ( value ) => setAttributes( { showTitle: value } ) }
-						/>
-						{ showTitle && <ToggleControl
-							label={ __( 'Show Title on Hover', 'wpzoom-portfolio' ) }
-							help={ __( 'Reveal the title only when hovering an item, instead of keeping it always visible.', 'wpzoom-portfolio' ) }
-							checked={ showTitleOnHover }
-							onChange={ ( value ) => setAttributes( { showTitleOnHover: value } ) }
-						/> }
-					</PanelBody>
-					) }
-					{ 'eccentric' !== layout &&
-						<PanelBody icon={ settingsIcon } title={ __( 'Other Settings', 'wpzoom-portfolio' ) } initialOpen={ sectionOpen } className="wpzb-settings-panel">
-							<ToggleControl
-								label={ __( 'Open Portfolio Items in a Lightbox', 'wpzoom-portfolio' ) }
-								checked={ lightbox }
-								onChange={ ( value ) => setAttributes( { lightbox: value } ) }
-							/>
-							{ lightbox &&
-								<ToggleControl
-									label={ __( 'Show Lightbox Caption', 'wpzoom-portfolio' ) }
-									checked={ lightboxCaption }
-									onChange={ ( value ) => setAttributes( { lightboxCaption: value } ) }
-								/>
-							}
-							{ isPro && 'media' !== source &&
-								<ToggleControl
-									label={ <>
-										{ __( 'Open Album in Lightbox', 'wpzoom-portfolio' ) }
-										<span className="wpzb-new-badge">{ __( 'New', 'wpzoom-portfolio' ) }</span>
-									</> }
-									help={ __( 'When a portfolio item has album images set, show an album icon that opens them in a lightbox gallery.', 'wpzoom-portfolio' ) }
-									checked={ albumLightbox }
-									onChange={ ( value ) => setAttributes( { albumLightbox: value } ) }
-								/>
-							}
-							{ ( 'grid' === layout || 'masonry' === layout ) &&
-								<ToggleControl
-									label={ __( 'Make Entire Item Clickable', 'wpzoom-portfolio' ) }
-									help={ __( 'Make a click anywhere on the item trigger an action (set below), instead of only on the title.', 'wpzoom-portfolio' ) }
-									checked={ entireItemClickable }
-									onChange={ ( value ) => setAttributes( { entireItemClickable: value } ) }
-								/>
-							}
-							{ entireItemClickable && lightbox && 'media' !== source && ( 'grid' === layout || 'masonry' === layout ) &&
-								<SelectControl
-									__next40pxDefaultSize
-									label={ __( 'On Item Click', 'wpzoom-portfolio' ) }
-									value={ entireItemAction }
-									options={ [
-										{ label: __( 'Open Single Portfolio Page', 'wpzoom-portfolio' ), value: 'link' },
-										{ label: __( 'Open Lightbox', 'wpzoom-portfolio' ), value: 'lightbox' },
-									] }
-									help={ __( 'Choose what happens when clicking anywhere on the item.', 'wpzoom-portfolio' ) }
-									onChange={ ( value ) => setAttributes( { entireItemAction: value } ) }
-								/>
-							}
-						</PanelBody>
-					}
 			</InspectorControls>
+			{ showProModal && (
+				<Modal
+					title={ PRO_PREVIEWS[ showProModal ].title }
+					onRequestClose={ () => setShowProModal( '' ) }
+					className="wpzb-pro-modal"
+				>
+					<img
+						src={ plugin_url + 'assets/images/' + PRO_PREVIEWS[ showProModal ].image }
+						alt={ PRO_PREVIEWS[ showProModal ].alt }
+						className="wpzb-pro-modal__preview"
+					/>
+					<p className="wpzb-pro-modal__description">
+						{ PRO_PREVIEWS[ showProModal ].text }
+					</p>
+					<div className="wpzb-pro-modal__actions">
+						<Button
+							variant="primary"
+							href={ 'https://www.wpzoom.com/plugins/portfolio-pro/?utm_source=wpadmin&utm_medium=portfolio-free&utm_campaign=' + PRO_PREVIEWS[ showProModal ].campaign }
+							target="_blank"
+							rel="noopener noreferrer"
+							__next40pxDefaultSize
+						>
+							{ __( 'Upgrade to PRO', 'wpzoom-portfolio' ) }
+						</Button>
+					</div>
+				</Modal>
+			) }
 			<InspectorControls group="styles">
-				<PanelBody title={ __( 'Filter', 'wpzoom-portfolio' ) } initialOpen={ false } className="wpzb-settings-panel">
+				<PanelBody icon={ filterIcon } title={ __( 'Filter', 'wpzoom-portfolio' ) } initialOpen={ false } className="wpzb-settings-panel">
 					<PanelColorSettings
 						title={ __( 'Colors', 'wpzoom-portfolio' ) }
 						colorSettings={ [
 							{
 								value: secondaryColor,
-								onChange: ( secondaryColor ) => setAttributes({ secondaryColor }),
+								onChange: ( value ) => setAttributes( { secondaryColor: value || '' } ),
 								label: __( 'Default Color', 'wpzoom-portfolio' )
 							},
 							{
 								value: primaryColor,
-								onChange: ( primaryColor ) => setAttributes({ primaryColor }),
+								onChange: ( value ) => setAttributes( { primaryColor: value || '' } ),
 								label: __( 'Hover Color', 'wpzoom-portfolio' )
 							},
 							{
 								value: filterActiveColor,
-								onChange: ( filterActiveColor ) => setAttributes({ filterActiveColor }),
+								onChange: ( value ) => setAttributes( { filterActiveColor: value || '' } ),
 								label: __( 'Active Item Color', 'wpzoom-portfolio' )
 							},
 						] }
@@ -913,8 +1052,8 @@ function PortfolioEdit( { attributes, setAttributes } ) {
 						onChange={ ( nextAlign ) => setAttributes( { filterAlignment: nextAlign } ) }
 					/>
 				</PanelBody>
-				{ ( layout == 'grid' || layout == 'masonry' ) &&
-				<PanelBody title={ __( 'Layout', 'wpzoom-portfolio' ) } initialOpen={ false } className="wpzb-settings-panel">
+				{ ( layout == 'grid' || layout == 'masonry' ) && 'spotlight' !== hoverStyle &&
+				<PanelBody icon={ overlayIcon } title={ __( 'Overlay', 'wpzoom-portfolio' ) } initialOpen={ false } className="wpzb-settings-panel">
 					<RangeControl
 						label={ __( 'Background Opacity (Normal)', 'wpzoom-portfolio' ) }
 						help={ __( 'Only takes visible effect when "Show Title" is enabled — otherwise the overlay is hidden by default and only appears on hover.', 'wpzoom-portfolio' ) }
@@ -934,7 +1073,7 @@ function PortfolioEdit( { attributes, setAttributes } ) {
 					/>
 				</PanelBody>
 				}
-				<PanelBody title={ __( 'Post Title', 'wpzoom-portfolio' ) } initialOpen={ false } className="wpzb-settings-panel">
+				<PanelBody icon={ titleIcon } title={ __( 'Title', 'wpzoom-portfolio' ) } initialOpen={ false } className="wpzb-settings-panel">
 					<PanelColorSettings
 						title={ __( 'Colors', 'wpzoom-portfolio' ) }
 						colorSettings={ [
@@ -1003,7 +1142,7 @@ function PortfolioEdit( { attributes, setAttributes } ) {
 					/>
 				</PanelBody>
 
-				<PanelBody initialOpen={ false } title={ __( 'Buttons', 'wpzoom-portfolio' ) } className="wpzb-settings-panel">
+				<PanelBody icon={ buttonsIcon } title={ __( 'Buttons', 'wpzoom-portfolio' ) } initialOpen={ false } className="wpzb-settings-panel">
 					<PanelColorSettings
 						title={ __( 'Label Colors', 'wpzoom-portfolio' ) }
 						colorSettings={ [
@@ -1072,7 +1211,7 @@ function PortfolioEdit( { attributes, setAttributes } ) {
 						max={ 100 }
 					/>
 					<ToggleControl
-						label={ __( 'Border?', 'wpzoom-portfolio' ) }
+						label={ __( 'Show Border', 'wpzoom-portfolio' ) }
 						checked={ btnBorder }
 						onChange={ ( value ) => setAttributes( { btnBorder: value } ) }
 					/>
@@ -1099,14 +1238,12 @@ function PortfolioEdit( { attributes, setAttributes } ) {
 							{
 								value: btnBorderColor,
 								onChange: ( btnBorderColor ) => setAttributes({ btnBorderColor }),
-								label: __( 'Default Color', 'wpzoom-portfolio' ),
-								colors: blockColors
+								label: __( 'Default Color', 'wpzoom-portfolio' )
 							},
 							{
 								value: btnHoverBorderColor,
 								onChange: ( btnHoverBorderColor ) => setAttributes( { btnHoverBorderColor } ),
-								label: __( 'Hover Color', 'wpzoom-portfolio' ),
-								colors: secondaryColors
+								label: __( 'Hover Color', 'wpzoom-portfolio' )
 							},
 						] }
 					/>
@@ -1188,5 +1325,15 @@ registerBlockType( 'wpzoom-blocks/portfolio', {
 		__experimentalSelector: '.wpzoom-blocks_portfolio-block_filter .wpz-portfolio-filter__link'
 	},
 	example: {},
+	// What the inserter adds. The attribute's default is the old style, for the blocks that are already on sites.
+	variations: [
+		{
+			name: 'spotlight',
+			title: __( 'Portfolio', 'wpzoom-portfolio' ),
+			isDefault: true,
+			// Empty colors: the text color of the site. The defaults are the green, for the same reason.
+			attributes: { hoverStyle: 'spotlight', primaryColor: '', secondaryColor: '', filterActiveColor: '' }
+		}
+	],
 	edit: PortfolioEdit,
 } );

@@ -98,7 +98,7 @@ class WPZOOM_Portfolio_AI {
 		}
 		$settings['ai'] = array(
 			'tab_id'       => self::TAB,
-			'tab_title'    => __( 'AI', 'wpzoom-portfolio' ),
+			'tab_title'    => __( 'Manage with AI', 'wpzoom-portfolio' ),
 			'option_group' => self::GROUP,
 			'option_name'  => 'wpzoom-portfolio-settings',
 			'sections'     => array(
@@ -115,7 +115,7 @@ class WPZOOM_Portfolio_AI {
 							'args'  => array(
 								'label_for'   => self::WRITE_KEY,
 								'class'       => 'wpzoom-pb-field',
-								'description' => esc_html__( 'Allow AI assistants to change the categories of your portfolio items.', 'wpzoom-portfolio' ),
+								'description' => esc_html__( 'Assistants may change the categories of your projects. Off, they can only read them.', 'wpzoom-portfolio' ),
 								'default'     => false,
 							),
 						),
@@ -158,7 +158,7 @@ class WPZOOM_Portfolio_AI {
 		}
 		wp_add_inline_style(
 			'wpzoom-portfolio-admin-style',
-			'#' . self::TAB . ' .wpzoom-aic-card{margin-top:0}'
+			'#' . self::TAB . ' .wpzoom-aic-card{max-width:none;margin:0;border:0;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.1)}'
 		);
 	}
 }

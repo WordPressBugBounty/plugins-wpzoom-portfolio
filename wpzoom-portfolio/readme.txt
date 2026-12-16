@@ -5,7 +5,7 @@ Author URI:        https://www.wpzoom.com/
 Requires at least: 6.5
 Requires PHP:      7.4
 Tested up to:      7.2
-Stable tag:        1.4.40
+Stable tag:        1.5.0
 License:           GNU General Public License v2
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html
 Tags:              portfolio, gallery, projects, image gallery, video portfolio
@@ -177,16 +177,29 @@ Yes! View the full [Plugin Documentation](https://www.wpzoom.com/documentation/w
 
 == Credits ==
 
-Photos in the editor's Video section, CC0, from the WordPress Photo Directory (road.mp4 was made from the second one):
+Photos in the editor (Video section and Hover Style), CC0, from the WordPress Photo Directory:
 
 * https://wordpress.org/photos/photo/6267b3176a/
-* https://wordpress.org/photos/photo/57365a60d0/
 * https://wordpress.org/photos/photo/495679b102/
 * https://wordpress.org/photos/photo/2361fd426c/
-* https://wordpress.org/photos/photo/92363e3268/
+* https://wordpress.org/photos/photo/9106a2ae09/
 * https://wordpress.org/photos/photo/2226a15dce/
 
+The sunrise video and its photo, public domain, from the US Bureau of Land Management:
+
+* https://commons.wikimedia.org/wiki/File:King_Range_National_Conservation_Area_(18372912993).webm
+
 == Changelog ==
+
+= 1.5.0 =
+* Security fix
+* New: Spotlight hover style in the Portfolio block, the default for new blocks
+* New: Title Position and Above the Title options for the Overlay and Masonry layouts
+* New: the Category Filter can be turned off in the Masonry layout
+* Improved: the settings of the Portfolio block are easier to find, with new names and icons
+* Improved: new design of the settings page
+* Improved: new Portfolio blocks use the text color of your site instead of green
+* Improved: a softer zoom on hover, and no expanding animation when the page loads
 
 = 1.4.40 =
 * Improved: the video features of PRO are shown in the editor's sidebar instead of a box below it, and can be hidden

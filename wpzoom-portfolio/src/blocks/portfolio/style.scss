@@ -146,7 +146,7 @@ $primary_color: #0bb4aa;
         overflow: hidden;
 
         img {
-            transition: all 0.2s;
+            transition: transform .6s ease;
             width: 100% !important;
             height: auto;
             vertical-align: top;
@@ -188,7 +188,7 @@ $primary_color: #0bb4aa;
             &:hover {
                 .wpzoom-blocks_portfolio-block_item-thumbnail img,
                 .wpzoom-blocks_portfolio-block_item-bgvid {
-                    transform: scale(110%);
+                    transform: scale(1.04);
                 }
                 .wpzoom-blocks_portfolio-block_item-details {
                     opacity: 1;
@@ -230,7 +230,7 @@ $primary_color: #0bb4aa;
         .wpzoom-blocks_portfolio-block_item {
             .wpzoom-blocks_portfolio-block_item-thumbnail,
             .wpzoom-blocks_portfolio-block_item-bgvid {
-                transition: all 0.2s;
+                transition: transform .6s ease, opacity .2s ease;
             }
 
             .wpzoom-blocks_portfolio-block_item-thumbnail {
@@ -394,11 +394,21 @@ $primary_color: #0bb4aa;
             margin: 0;
 
             &.fade-in {
-                animation: _fadeIn 1 0.5s ease-in-out forwards;
+                z-index: 1;
+                animation: _fadeIn .3s ease-out;
+            }
+
+            // Items that were in the page from the start are simply there.
+            &.is-first-load {
+                animation: none;
             }
 
             &.fade-out {
-                animation: _fadeOut 1 0.5s ease-in-out forwards;
+                display: none;
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                animation: none !important;
             }
 
             .wpzoom-blocks_portfolio-block_item-thumbnail {
@@ -558,53 +568,139 @@ $primary_color: #0bb4aa;
 }
 
 
-@keyframes _fadeIn {
-    0% {
-        position: fixed;
-        z-index: -10;
-        opacity: 0;
-        transform: scale(0%);
+// Title Position. The classes set where the title is, and Spotlight has it at the bottom left without one.
+.wpzoom-blocks_portfolio-block.title-pos {
+    --wpz-title-side: center;
+    --wpz-title-text: center;
+    --wpz-title-level: center;
+    --wpz-title-shade: rgba(0, 0, 0, .25);
+
+    &.title-pos-top-left,
+    &.title-pos-center-left,
+    &.title-pos-bottom-left {
+        --wpz-title-side: flex-start;
+        --wpz-title-text: left;
     }
 
-    // 1% {
-    //  position: static;
-    //  z-index: 1;
-    //  opacity: 0;
-    //  transform: scale(0%);
+    &.title-pos-top-right,
+    &.title-pos-center-right,
+    &.title-pos-bottom-right {
+        --wpz-title-side: flex-end;
+        --wpz-title-text: right;
+    }
 
-    // }
+    &.title-pos-top-left,
+    &.title-pos-top-center,
+    &.title-pos-top-right {
+        --wpz-title-level: flex-start;
+        --wpz-title-shade: linear-gradient(rgba(0, 0, 0, .55), transparent 50%);
+    }
 
-    100% {
-        position: static;
-        z-index: 1;
-        opacity: 1;
-        transform: scale(100%);
-
+    &.title-pos-bottom-left,
+    &.title-pos-bottom-center,
+    &.title-pos-bottom-right {
+        --wpz-title-level: flex-end;
+        --wpz-title-shade: linear-gradient(transparent 50%, rgba(0, 0, 0, .55));
     }
 }
 
-@keyframes _fadeOut {
-    0% {
-        position: static;
-        z-index: 1;
+.wpzoom-blocks_portfolio-block.title-pos.title-pos,
+.wpzoom-blocks_portfolio-block.hover-spotlight.hover-spotlight {
+    .wpzoom-blocks_portfolio-block_items-list .wpzoom-blocks_portfolio-block_item .wpzoom-blocks_portfolio-block_item-details {
+        align-items: var(--wpz-title-side, flex-start);
+        justify-content: var(--wpz-title-level, flex-end);
+        padding: 20px 24px;
+        text-align: var(--wpz-title-text, left);
+
+        .wpzoom-blocks_portfolio-block_item-title,
+        .wpzoom-blocks_portfolio-block_item-title a {
+            text-align: var(--wpz-title-text, left);
+            transform: none;
+        }
+    }
+
+    // Below the lightbox icon of the corner.
+    &.title-pos-top-right.use-lightbox .wpzoom-blocks_portfolio-block_items-list .wpzoom-blocks_portfolio-block_item .wpzoom-blocks_portfolio-block_item-details {
+        padding-top: 52px;
+    }
+}
+
+// New blocks have no color of their own (see $is_neutral in index.php, which has the colors of the filter).
+.wpzoom-blocks_portfolio-block.neutral-colors {
+    .wpz-portfolio-button__link {
+        &:hover,
+        &:focus,
+        &:active {
+            background: #3a3a3a;
+        }
+    }
+
+    &.layout-list .wpzoom-blocks_portfolio-block_items-list .wpzoom-blocks_portfolio-block_item .wpzoom-blocks_portfolio-block_item-title a:hover {
+        opacity: .65;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wpzoom-blocks_portfolio-block .wpzoom-blocks_portfolio-block_item.has-cover:not(.lightbox):hover {
+        .wpzoom-blocks_portfolio-block_item-thumbnail img,
+        .wpzoom-blocks_portfolio-block_item-bgvid {
+            transform: none;
+        }
+    }
+}
+
+// Above the Title.
+.wpzoom-blocks_portfolio-block_item-detail {
+    margin: 0 0 -4px;
+    color: rgba(255, 255, 255, .8);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+// Hover Style: Spotlight. The item under the pointer stays bright and the others step back, so a hover video can be
+// seen. The title is at the bottom left, on a soft shade. The class is there twice to outweigh the dark overlay above.
+.wpzoom-blocks_portfolio-block.hover-spotlight.hover-spotlight .wpzoom-blocks_portfolio-block_items-list .wpzoom-blocks_portfolio-block_item.has-cover:not(.lightbox) {
+
+    .wpzoom-blocks_portfolio-block_item-thumbnail {
+
+        img,
+        video {
+            transform: none;
+        }
+
+        img {
+            transition: filter .35s ease;
+        }
+
+        video {
+            transition: filter .35s ease, opacity .2s ease;
+        }
+    }
+
+    .wpzoom-blocks_portfolio-block_item-details {
+        background: var(--wpz-title-shade, linear-gradient(transparent 50%, rgba(0, 0, 0, .55)));
+    }
+
+    // By keyboard too.
+    &:focus-within .wpzoom-blocks_portfolio-block_item-details {
         opacity: 1;
-        transform: scale(100%);
+        z-index: 12;
     }
+}
 
-    // 99% {
-    //  position: static;
-    //  z-index: 1;
-    //  opacity: 0;
-    //  transform: scale(0%);
-    // }
+@media (hover: hover) {
+    .wpzoom-blocks_portfolio-block.hover-spotlight .wpzoom-blocks_portfolio-block_items-list:has(.wpzoom-blocks_portfolio-block_item:hover) .wpzoom-blocks_portfolio-block_item:not(:hover) .wpzoom-blocks_portfolio-block_item-thumbnail {
 
-    100% {
-        position: fixed;
-        z-index: -10;
-        opacity: 0;
-        transform: scale(0%);
-        // transform: translateX(-10px);
+        img,
+        video {
+            filter: brightness(.45);
+        }
     }
+}
+
+@keyframes _fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 .wpzoom-preloader-container {
@@ -623,9 +719,7 @@ $primary_color: #0bb4aa;
 	color: #fff;
 	display: block;
 	margin: 8px 0 0 6px;
-	text-transform: uppercase;
-	font-size: 14px;
-	letter-spacing: 1px; }
+	font-size: 15px; }
 	
 	.mfp-title a:hover {
 	opacity: .8; 

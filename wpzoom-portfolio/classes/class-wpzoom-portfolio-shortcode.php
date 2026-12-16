@@ -131,6 +131,11 @@ if ( ! class_exists( 'WPZOOM_Blocks_Portfolio_Shortcode' ) ) {
 
 			$layout = get_post( intval( $post_id ) );
 
+			// Only layouts: any other ID could be a private post.
+			if ( ! $layout || 'portfolio_layout' !== $layout->post_type ) {
+				return '';
+			}
+
 			if ( has_blocks( $layout->post_content ) ) {
 				$blocks = parse_blocks( $layout->post_content );
 			}

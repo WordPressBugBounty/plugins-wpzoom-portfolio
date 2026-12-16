@@ -327,9 +327,7 @@
 								var show = 'all' == category_id ? $this.find( '[data-category]' ) : $this.find( '.wpzoom-blocks_portfolio-block_category-' + category_id + '' );
 
 								if( show.length >= totalPosts ) {
-									btnLoadMore.animate({height: 'hide', opacity: 'hide'}, 'slow', function () {
-										btnLoadMore.remove();
-									});
+									btnLoadMore.remove();
 								}
 	
 								btnLoadMore.html( btnLoadMoreText );
@@ -449,10 +447,9 @@
 
 						var item = $(this);
 						
-						if( item.hasClass( 'fade-in' ) )  {
-							item.removeClass( 'fade-id' );
-						}
-	
+						// It fades in when it comes back.
+						item.removeClass( 'is-first-load' );
+
 						if( !item.hasClass( 'fade-out' ) )  {
 							item.addClass( 'fade-out' );
 						}
@@ -492,7 +489,7 @@
 				for (var i = 0; i < itemsContainer.children.length; i++ ) {
 					var child = itemsContainer.children[i];
 					if ( child.tagName == 'LI' ) {
-						child.classList.add('fade-in');
+						child.classList.add( 'fade-in', 'is-first-load' );
 					}
 				}
 			}
