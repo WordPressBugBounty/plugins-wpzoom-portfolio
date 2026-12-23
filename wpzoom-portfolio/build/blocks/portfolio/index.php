@@ -22,14 +22,22 @@ defined( 'ABSPATH' ) || exit;
 class WPZOOM_Blocks_Portfolio {
 
 	/**
-	 * Sanitize a value for safe use in CSS output.
-	 * Strips characters that could break out of style tags or inject CSS rules.
+	 * Sanitize a value for safe use in CSS output, also the values inside arrays, such as the style attribute.
+	 * Without these characters a value cannot add declarations or rules, open a comment, or close the style tag.
 	 *
-	 * @param string $value The CSS value to sanitize.
-	 * @return string Sanitized value.
+	 * @param mixed $value The CSS value to sanitize.
+	 * @return mixed Sanitized value.
 	 */
 	private static function sanitize_css_value( $value ) {
-		return preg_replace( '/[<>\{\}\\\\]/', '', (string) $value );
+		if ( is_array( $value ) ) {
+			return array_map( array( __CLASS__, 'sanitize_css_value' ), $value );
+		}
+
+		if ( ! is_string( $value ) ) {
+			return $value;
+		}
+
+		return str_replace( '/*', '/ *', preg_replace( '/[<>{};\\\\]/', '', $value ) );
 	}
 
 	/**
@@ -692,7 +700,7 @@ class WPZOOM_Blocks_Portfolio {
 		}
 
 		//Get Filter Style
-		$generalStyle = isset( $attr['style'] ) ? wp_style_engine_get_styles( $attr['style'] ) : '';
+		$generalStyle = isset( $attr['style'] ) ? wp_style_engine_get_styles( self::sanitize_css_value( $attr['style'] ) ) : '';
 		$general_css  = is_array( $generalStyle ) && isset( $generalStyle['css'] ) ? $generalStyle['css'] : '';
 		
 		$general_style = '.wpzoom-blocks_portfolio-block.' . $class_unique . ' {' . $general_css . '}';

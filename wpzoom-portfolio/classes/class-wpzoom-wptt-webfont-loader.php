@@ -113,6 +113,23 @@ if ( ! class_exists( 'WPTT_WebFont_Loader' ) ) {
 		const CLEANUP_FREQUENCY = 'monthly';
 
 		/**
+		 * How long to wait before retrying a rebuild that failed.
+		 *
+		 * Rebuilding means one HTTP request for the remote CSS plus one download per font
+		 * file. On a host that can't reach Google (firewall, DNS, no outbound HTTP) every
+		 * one of those fails, so without this back-off the whole set would be retried on
+		 * every single page load.
+		 */
+		const REBUILD_RETRY_INTERVAL = 43200; // 12 hours.
+
+		/**
+		 * How long a rebuild lock is considered valid.
+		 *
+		 * Keeps concurrent page views from all rebuilding the same stylesheet at once.
+		 */
+		const REBUILD_LOCK_TIMEOUT = 300; // 5 minutes.
+
+		/**
 		 * Constructor.
 		 *
 		 * Get a new instance of the object for a new URL.
@@ -139,18 +156,45 @@ if ( ! class_exists( 'WPTT_WebFont_Loader' ) ) {
 		 * @return string
 		 */
 		public function get_url() {
+			$local_path = $this->get_local_stylesheet_path();
+
+			// A zero-byte cached stylesheet (left behind when the font files could not be
+			// downloaded) is treated like a missing one: try to rebuild it.
+			$is_empty = file_exists( $local_path ) && 0 === (int) filesize( $local_path );
 
 			// Check if the local stylesheet exists.
-			if ( $this->local_file_exists() ) {
+			if ( $this->local_file_exists() || $is_empty ) {
 
-				// Attempt to update the stylesheet. Return the local URL on success.
-				if ( $this->write_stylesheet() ) {
-					return $this->get_local_stylesheet_url();
+				// Only attempt a rebuild if a recent one didn't already fail, and if no
+				// other request is rebuilding this stylesheet right now. Both guards fall
+				// through to the remote URL below, which is a working stylesheet.
+				if ( ! $this->rebuild_is_throttled() && $this->create_rebuild_lock() ) {
+
+					// Record the attempt *before* making it. A rebuild that dies half-way
+					// (execution time limit, memory limit, fatal in an HTTP transport) never
+					// reaches the code below, and without this it would be retried by the
+					// next visitor as soon as the lock went stale.
+					$this->throttle_rebuild();
+
+					$file_path = $this->write_stylesheet();
+
+					// Success: forget the back-off so the next change to the fonts is
+					// picked up straight away.
+					if ( $file_path ) {
+						$this->clear_rebuild_throttle();
+					}
+
+					$this->release_rebuild_lock();
+
+					// Attempt to update the stylesheet. Return the local URL on success.
+					if ( $file_path ) {
+						return $this->get_local_stylesheet_url();
+					}
 				}
 			}
 
-			// If the local file exists, return its URL, with a fallback to the remote URL.
-			return file_exists( $this->get_local_stylesheet_path() )
+			// If a usable local file exists, return its URL, with a fallback to the remote URL.
+			return ( file_exists( $local_path ) && filesize( $local_path ) > 0 )
 				? $this->get_local_stylesheet_url()
 				: $this->remote_url;
 		}
@@ -191,8 +235,25 @@ if ( ! class_exists( 'WPTT_WebFont_Loader' ) ) {
 			// Get the remote URL contents.
 			$this->remote_styles = $this->get_remote_url_contents();
 
+			// The remote request failed, so there is nothing to rewrite. Record the empty
+			// result rather than leaving $this->css unset: write_stylesheet() calls this
+			// method back, and "unset" is what makes it call again (see the re-entry guard
+			// there). Without this, a host that can't reach fonts.googleapis.com while
+			// downloaded_font_files still holds entries recurses until PHP runs out of
+			// memory.
+			if ( '' === (string) $this->remote_styles ) {
+				$this->css = '';
+
+				return '';
+			}
+
 			// Get an array of locally-hosted files.
 			$files = $this->get_local_files_from_css();
+
+			// If no files were downloaded, return remote styles without caching
+			if ( empty( $files ) ) {
+				return $this->remote_styles;
+			}
 
 			// Convert paths to URLs.
 			foreach ( $files as $remote => $local ) {
@@ -233,9 +294,8 @@ if ( ! class_exists( 'WPTT_WebFont_Loader' ) ) {
 				}
 			}
 			
-			ob_start();
-			include $local_path;
-			return ob_get_clean();
+			// Read the file, never include it: its contents come from a remote server.
+			return is_readable( $local_path ) ? file_get_contents( $local_path ) : false; // phpcs:ignore WordPress.WP.AlternativeFunctions
 		}
 
 		/**
@@ -260,11 +320,23 @@ if ( ! class_exists( 'WPTT_WebFont_Loader' ) ) {
 				$user_agent = 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:73.0) Gecko/20100101 Firefox/73.0';
 			}
 
-			// Get the response.
-			$response = wp_remote_get( $this->remote_url, array( 'user-agent' => $user_agent ) );
+			// Get the response. Keep the timeout short: this runs while a visitor waits
+			// for the page, so a host that can't reach Google must fail fast.
+			$response = wp_remote_get(
+				$this->remote_url,
+				array(
+					'user-agent' => $user_agent,
+					'timeout'    => 10,
+				)
+			);
 
 			// Early exit if there was an error.
 			if ( is_wp_error( $response ) ) {
+				return;
+			}
+
+			// An error page is not a stylesheet, and it can repeat parts of the requested URL.
+			if ( 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
 				return;
 			}
 
@@ -309,20 +381,26 @@ if ( ! class_exists( 'WPTT_WebFont_Loader' ) ) {
 				foreach ( $files as $url ) {
 
 					// Get the filename.
-					$filename  = basename( wp_parse_url( $url, PHP_URL_PATH ) );
+					$filename = basename( (string) wp_parse_url( $url, PHP_URL_PATH ) );
+
+					// Only font files are saved on the server. The others stay remote in the CSS.
+					if ( ! $this->is_font_filename( $filename ) ) {
+						continue;
+					}
+
 					$font_path = $folder_path . '/' . $filename;
 
 					// Check if the file already exists.
 					if ( file_exists( $font_path ) ) {
 
-						// Skip if already cached.
-						if ( isset( $stored[ $url ] ) ) {
-							continue;
+						// Refresh the cached path if it is missing or stale (e.g. the
+						// site was migrated and the option still holds the old absolute
+						// path). Trusting a stale path breaks the path->URL conversion
+						// in get_styles() and leaks filesystem paths into the CSS.
+						if ( ! isset( $stored[ $url ] ) || $stored[ $url ] !== $font_path ) {
+							$stored[ $url ] = $font_path;
+							$change         = true;
 						}
-
-						// Add file to the cache and change the $changed var to indicate we need to update the option.
-						$stored[ $url ] = $font_path;
-						$change         = true;
 
 						// Since the file exists we don't need to proceed with downloading it.
 						continue;
@@ -337,8 +415,10 @@ if ( ! class_exists( 'WPTT_WebFont_Loader' ) ) {
 						require_once wp_normalize_path( ABSPATH . '/wp-admin/includes/file.php' );
 					}
 
-					// Download file to temporary location.
-					$tmp_path = download_url( $url );
+					// Download file to temporary location. download_url() defaults to a
+					// 300 second timeout, which would pin a PHP worker for minutes per
+					// font file if fonts.gstatic.com is unreachable.
+					$tmp_path = download_url( $url, 15 );
 
 					// Make sure there were no errors.
 					if ( is_wp_error( $tmp_path ) ) {
@@ -370,6 +450,20 @@ if ( ! class_exists( 'WPTT_WebFont_Loader' ) ) {
 		}
 
 		/**
+		 * Whether a filename is that of a font file.
+		 *
+		 * The only dots allowed before the extension are those of numbered subsets (name.119.woff2), because
+		 * some servers run a file like name.php.woff2 as PHP.
+		 *
+		 * @access protected
+		 * @param string $filename The filename.
+		 * @return bool
+		 */
+		protected function is_font_filename( $filename ) {
+			return 1 === preg_match( '/\A[a-z0-9_-]+(\.[0-9]+)*\.(woff2?|ttf|otf|eot)\z/i', $filename );
+		}
+
+		/**
 		 * Get font files from the CSS.
 		 *
 		 * @access public
@@ -378,7 +472,9 @@ if ( ! class_exists( 'WPTT_WebFont_Loader' ) ) {
 		 */
 		public function get_remote_files_from_css() {
 
-			$font_faces = explode( '@font-face', $this->remote_styles );
+			// Cast: remote_styles is null when the remote request failed, which is a
+			// deprecation warning on PHP 8.1+ (and this runs on every failed rebuild).
+			$font_faces = explode( '@font-face', (string) $this->remote_styles );
 
 			$result = array();
 
@@ -453,9 +549,22 @@ if ( ! class_exists( 'WPTT_WebFont_Loader' ) ) {
 			}
 
 			// If we got this far, we need to write the file.
-			// Get the CSS.
-			if ( ! $this->css ) {
+			// Get the CSS. This has to test for null rather than for a falsy value:
+			// get_styles() calls this method back, so treating an empty string as "not
+			// fetched yet" makes the two methods call each other until the memory limit
+			// is hit.
+			if ( null === $this->css ) {
 				$this->get_styles();
+			}
+
+			// Nothing to cache: the remote request failed or none of the font files could be
+			// downloaded (e.g. a host that can't reach fonts.gstatic.com). Don't leave an empty
+			// stylesheet behind, so get_url() falls back to the remote Google Fonts URL.
+			if ( '' === trim( (string) $this->css ) ) {
+				if ( $filesystem->exists( $file_path ) && 0 === (int) $filesystem->size( $file_path ) ) {
+					$filesystem->delete( $file_path );
+				}
+				return false;
 			}
 
 			// Put the contents in the file. Return false if that fails.
@@ -504,6 +613,109 @@ if ( ! class_exists( 'WPTT_WebFont_Loader' ) ) {
 		 */
 		public function set_font_format( $format = 'woff2' ) {
 			$this->font_format = $format;
+		}
+
+		/**
+		 * The option name used to remember a failed rebuild.
+		 *
+		 * @access protected
+		 * @return string
+		 */
+		protected function get_throttle_key() {
+			return 'wptt_font_rebuild_failed_' . $this->get_local_stylesheet_filename();
+		}
+
+		/**
+		 * The option name used to lock a rebuild.
+		 *
+		 * @access protected
+		 * @return string
+		 */
+		protected function get_lock_key() {
+			return 'wptt_font_rebuild_lock_' . $this->get_local_stylesheet_filename();
+		}
+
+		/**
+		 * Whether a recent rebuild attempt failed.
+		 *
+		 * @access protected
+		 * @return bool
+		 */
+		protected function rebuild_is_throttled() {
+			$failed_at = (int) get_site_option( $this->get_throttle_key(), 0 );
+
+			if ( ! $failed_at ) {
+				return false;
+			}
+
+			// The back-off expired: allow another attempt.
+			if ( ( time() - $failed_at ) >= self::REBUILD_RETRY_INTERVAL ) {
+				$this->clear_rebuild_throttle();
+				return false;
+			}
+
+			return true;
+		}
+
+		/**
+		 * Remember that a rebuild failed, so it isn't retried on every page load.
+		 *
+		 * @access protected
+		 * @return void
+		 */
+		protected function throttle_rebuild() {
+			update_site_option( $this->get_throttle_key(), time() );
+		}
+
+		/**
+		 * Forget a previous failure.
+		 *
+		 * @access protected
+		 * @return void
+		 */
+		protected function clear_rebuild_throttle() {
+			delete_site_option( $this->get_throttle_key() );
+		}
+
+		/**
+		 * Claim the right to rebuild this stylesheet.
+		 *
+		 * Uses add_site_option() so that only the first of several concurrent requests
+		 * gets through; the rest serve the remote URL instead of all downloading the same
+		 * font files at the same time.
+		 *
+		 * @access protected
+		 * @return bool True if this request may rebuild the stylesheet.
+		 */
+		protected function create_rebuild_lock() {
+			$key = $this->get_lock_key();
+			$now = time();
+
+			if ( add_site_option( $key, $now ) ) {
+				return true;
+			}
+
+			// A lock is already in place. Take it over only if it is stale, so a request
+			// that died mid-rebuild can't block rebuilds forever.
+			$locked_at = (int) get_site_option( $key, 0 );
+
+			if ( $locked_at && ( $now - $locked_at ) < self::REBUILD_LOCK_TIMEOUT ) {
+				return false;
+			}
+
+			update_site_option( $key, $now );
+
+			return true;
+		}
+
+		/**
+		 * Release the rebuild lock.
+		 *
+		 * @access protected
+		 * @return void
+		 */
+		protected function release_rebuild_lock() {
+			delete_site_option( $this->get_lock_key() );
 		}
 
 		/**

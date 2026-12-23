@@ -7,6 +7,53 @@
 	// Array to store loaded post IDs
     window.loadedPosts = [];
 
+	/**
+	 * The items of a block, of one category or all of them.
+	 */
+	function getBlockItems( $block, category ) {
+		var $items = $block.find( '.wpzoom-blocks_portfolio-block_items-list' ).children( '.wpzoom-blocks_portfolio-block_item' );
+		return ! category || 'all' === category ? $items : $items.filter( '.wpzoom-blocks_portfolio-block_category-' + category );
+	}
+
+	/**
+	 * Post IDs of items. Each block has its own: the same project can be in several blocks of a page.
+	 */
+	function getItemIds( $items ) {
+		return $items.map( function () {
+			var id = /wpzoom-blocks_portfolio-block_item-([0-9]+)/.exec( this.className );
+			return id ? parseInt( id[1], 10 ) : null;
+		} ).get();
+	}
+
+	/**
+	 * Remember that the server has nothing more for this category.
+	 */
+	$.fn.portfolioLoadMoreEnded = function ( category ) {
+		var ended = this.data( 'load-more-ended' ) || {};
+		ended[ category ] = true;
+		return this.data( 'load-more-ended', ended );
+	};
+
+	/**
+	 * Hide the Load More button when everything is loaded, and disable it when the chosen category is.
+	 */
+	$.fn.portfolioLoadMoreState = function () {
+		return this.each( function () {
+			var $block   = $( this ),
+				data     = $block.data( 'load-more' ) || {},
+				ended    = $block.data( 'load-more-ended' ) || {},
+				current  = $block.find( '.wpzoom-blocks_portfolio-block_filter .current-cat' ).attr( 'class' ) || '',
+				category = /cat-item-([0-9]+)/.exec( current ),
+				total    = /cat-posts-total-([0-9]+)/.exec( current ),
+				allDone  = ended.all || getBlockItems( $block ).length >= data.total,
+				catDone  = category && ( ended[ category[1] ] || ( total && getBlockItems( $block, category[1] ).length >= parseInt( total[1], 10 ) ) ),
+				$buttons = $block.find( '.wpzoom-blocks_portfolio-block_show-more, .wpzoom-blocks_portfolio-block-pro_show-more' );
+
+			$buttons.toggle( ! allDone );
+			$buttons.children( '.wpz-portfolio-button__link' ).toggleClass( 'disabled', !! catDone );
+		} );
+	};
+
 	$.fn.magnificPopupCallbackforPortfolioBlock = function(){
 
         this.magnificPopup({
@@ -225,8 +272,7 @@
 			let $this = $(this),
 				$portfolioList    = $this.children('.wpzoom-blocks_portfolio-block_items-list'),
 				portfolioData     = $this.data( 'load-more' ),
-				totalPosts        = portfolioData.total,
-				
+
 				loadMoreContainer = $this.find( '.wpzoom-blocks_portfolio-block_show-more' ),
 				btnLoadMore       = loadMoreContainer.children( '.wpz-portfolio-button__link' ),
 				btnLoadMoreText   = btnLoadMore.html();
@@ -253,6 +299,7 @@
 					e.preventDefault();
 					var $currentCat = $this.find('.wpzoom-blocks_portfolio-block_filter .current-cat');
 					var category_id = 'all';
+					var requestData = $.extend( {}, portfolioData );
 
 					// Only override categories if a specific (non-All) filter tab is selected
 					if ( $currentCat.length && !$currentCat.hasClass('cat-item-all') ) {
@@ -262,7 +309,7 @@
 						category_id = ( null == catID ) ? 'all' : catID[1];
 
 						if( undefined !== category_id && 'all' !== category_id ) {
-							portfolioData.categories = [ category_id ];
+							requestData.categories = [ category_id ];
 						}
 					}
 
@@ -272,14 +319,17 @@
 						WPZoomPortfolioBlock.ajaxURL,
 						{
 							action: 'wpzoom_load_more_items',
-							posts_data: JSON.stringify( portfolioData ),
-							exclude: loadedPosts,
+							posts_data: JSON.stringify( requestData ),
+							exclude: getItemIds( getBlockItems( $this ) ),
 						},
 						function( data, status, code ) {
 							
 							if ( status == 'success' ) {
 
 								var $newItems = $(data).find('.wpzoom-blocks_portfolio-block_item');
+								if ( $newItems.length < requestData.per_page ) {
+									$this.portfolioLoadMoreEnded( category_id );
+								}
 								$newItems.find('article').removeClass('hentry').addClass('portfolio_item');
 								$portfolioList.append( $newItems );
 
@@ -324,12 +374,8 @@
 								$portfolioList.find('.portfolio_item .portfolio-block-popup-video').magnificPopupCallbackforPortfolioBlock();
 								
 
-								var show = 'all' == category_id ? $this.find( '[data-category]' ) : $this.find( '.wpzoom-blocks_portfolio-block_category-' + category_id + '' );
+								$this.portfolioLoadMoreState();
 
-								if( show.length >= totalPosts ) {
-									btnLoadMore.remove();
-								}
-	
 								btnLoadMore.html( btnLoadMoreText );
 	
 							}
@@ -365,9 +411,6 @@
 			$taxs.on( 'click', function ( event ) {
 				event.preventDefault();
 				
-				btnLoadMorePro.removeClass( 'disabled' );
-				btnLoadMore.removeClass( 'disabled' );
-
 				$this = $(this);
 
 				$taxs.removeClass( 'current-cat' );
@@ -394,7 +437,7 @@
 				}
 
 				//get total posts for category
-				var category_total = ( null == taxTotalPosts ) ? 'all' : taxTotalPosts[1];
+				var category_total = ( null == taxTotalPosts ) ? $portfolioWrapper.data( 'load-more' ).total : taxTotalPosts[1];
 
 				let show = 'all' == category_id ? $portfolio.find( '[data-category]' ) : $portfolio.find( '.wpzoom-blocks_portfolio-block_category-' + category_id + '' ),
 			    	hide = 'all' == category_id ? null : $portfolio.find( '[data-category]:not(.wpzoom-blocks_portfolio-block_category-' + category_id + ')' );
@@ -459,12 +502,7 @@
 
 				btnLoadMore.attr( 'data-category', category_id );
 
-				if( 'all' !== category_total && show.length == category_total ) {
-					btnLoadMore.addClass( 'disabled' );
-					btnLoadMorePro.addClass( 'disabled' );
-					btnLoadMorePro.attr( 'data-category', 'all' );
-					btnLoadMore.attr( 'data-category', 'all' );
-				}
+				$portfolioWrapper.portfolioLoadMoreState();
 
 			});
 
@@ -517,9 +555,7 @@
 			
 			$preloader.css({ display: 'flex' });
 
-		let portfolioData     = $portfolioWrapper.data( 'load-more' ),
-			revertCats        = portfolioData.categories,
-			revertPerPage     = portfolioData.per_page;
+		let portfolioData     = $.extend( {}, $portfolioWrapper.data( 'load-more' ) );
 		
 		var tax_filter_regex  = /cat-item-([0-9]+)/gi;
 		var post_filter_regex = /wpzoom-blocks_portfolio-block_item-([0-9]+)/gi;
@@ -548,7 +584,9 @@
 			category_id = $portfolio.attr('data-subcategory');
 		}
 		
-		portfolioData.categories = [category_id];
+		if ( 'all' !== category_id ) {
+			portfolioData.categories = [ category_id ];
+		}
 		
 		if( toLoad && undefined !== toLoad && toLoad > 0 ) {
 			portfolioData.per_page = toLoad;
@@ -559,7 +597,7 @@
 			{
 				action: 'wpzoom_load_more_items',
 				posts_data: JSON.stringify( portfolioData ),
-				exclude: loadedPosts,
+				exclude: getItemIds( getBlockItems( $portfolioWrapper ) ),
 				offset: 0,
 			},
 			function( data, status, code ) {
@@ -568,6 +606,9 @@
 					
 					//append new items
 					var $newItems = $( data).find('.wpzoom-blocks_portfolio-block_item' );
+					if ( $newItems.length < portfolioData.per_page ) {
+						$portfolioWrapper.portfolioLoadMoreEnded( category_id );
+					}
 					$newItems.addClass( 'fade-in' );
 					$newItems.find('article').removeClass('hentry').addClass('portfolio_item');
 					$preloader.hide();
@@ -591,13 +632,7 @@
 
 					};
 
-					let show = 'all' == category_id ? $portfolio.find( '[data-category]' ) : $portfolio.find( '.wpzoom-blocks_portfolio-block_category-' + category_id + '' );
-					
-					
-					if( 'all' !== category_total && show.length == category_total ) {
-						btnLoadMorePro.addClass( 'disabled' );
-						btnLoadMore.addClass( 'disabled' );
-					}
+					$portfolioWrapper.portfolioLoadMoreState();
 
 					let container = document.getElementsByClassName('wpzoom-blocks_portfolio-block');
 					[].forEach.call(container, function(el) {
@@ -622,9 +657,6 @@
 				}
 			}
 		);
-
-		portfolioData.categories = revertCats;
-		portfolioData.per_page = revertPerPage;
 
 	};
 

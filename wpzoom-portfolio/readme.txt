@@ -5,7 +5,7 @@ Author URI:        https://www.wpzoom.com/
 Requires at least: 6.5
 Requires PHP:      7.4
 Tested up to:      7.2
-Stable tag:        1.5.0
+Stable tag:        1.5.2
 License:           GNU General Public License v2
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html
 Tags:              portfolio, gallery, projects, image gallery, video portfolio
@@ -190,6 +190,14 @@ The sunrise video and its photo, public domain, from the US Bureau of Land Manag
 * https://commons.wikimedia.org/wiki/File:King_Range_National_Conservation_Area_(18372912993).webm
 
 == Changelog ==
+
+= 1.5.2 =
+* Security fix: stricter cleaning of the Portfolio block settings
+
+= 1.5.1 =
+* Security fix
+* Fixed: Load More button still showing after all projects are loaded
+* Fixed: Portfolio block in patterns and templates not loading its scripts
 
 = 1.5.0 =
 * Security fix
