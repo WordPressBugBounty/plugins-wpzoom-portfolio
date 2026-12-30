@@ -5,7 +5,7 @@ Author URI:        https://www.wpzoom.com/
 Requires at least: 6.5
 Requires PHP:      7.4
 Tested up to:      7.2
-Stable tag:        1.5.2
+Stable tag:        1.5.3
 License:           GNU General Public License v2
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html
 Tags:              portfolio, gallery, projects, image gallery, video portfolio
@@ -190,6 +190,9 @@ The sunrise video and its photo, public domain, from the US Bureau of Land Manag
 * https://commons.wikimedia.org/wiki/File:King_Range_National_Conservation_Area_(18372912993).webm
 
 == Changelog ==
+
+= 1.5.3 =
+* Fixed: Google Fonts link in pages cached while the local fonts were downloading
 
 = 1.5.2 =
 * Security fix: stricter cleaning of the Portfolio block settings

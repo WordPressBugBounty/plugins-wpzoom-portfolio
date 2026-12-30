@@ -130,6 +130,23 @@ if ( ! class_exists( 'WPTT_WebFont_Loader' ) ) {
 		const REBUILD_LOCK_TIMEOUT = 300; // 5 minutes.
 
 		/**
+		 * How long after its last sign of life a rebuild still counts as running. The lock is
+		 * refreshed before each font file, and one download takes 15 seconds at most.
+		 *
+		 * @access protected
+		 * @var int
+		 */
+		const REBUILD_ACTIVE_TIMEOUT = 30;
+
+		/**
+		 * Whether this request holds the rebuild lock.
+		 *
+		 * @access protected
+		 * @var bool
+		 */
+		protected $has_rebuild_lock = false;
+
+		/**
 		 * Constructor.
 		 *
 		 * Get a new instance of the object for a new URL.
@@ -166,8 +183,7 @@ if ( ! class_exists( 'WPTT_WebFont_Loader' ) ) {
 			if ( $this->local_file_exists() || $is_empty ) {
 
 				// Only attempt a rebuild if a recent one didn't already fail, and if no
-				// other request is rebuilding this stylesheet right now. Both guards fall
-				// through to the remote URL below, which is a working stylesheet.
+				// other request is rebuilding this stylesheet right now.
 				if ( ! $this->rebuild_is_throttled() && $this->create_rebuild_lock() ) {
 
 					// Record the attempt *before* making it. A rebuild that dies half-way
@@ -175,6 +191,8 @@ if ( ! class_exists( 'WPTT_WebFont_Loader' ) ) {
 					// reaches the code below, and without this it would be retried by the
 					// next visitor as soon as the lock went stale.
 					$this->throttle_rebuild();
+
+					$this->has_rebuild_lock = true;
 
 					$file_path = $this->write_stylesheet();
 
@@ -193,10 +211,24 @@ if ( ! class_exists( 'WPTT_WebFont_Loader' ) ) {
 				}
 			}
 
-			// If a usable local file exists, return its URL, with a fallback to the remote URL.
-			return ( file_exists( $local_path ) && filesize( $local_path ) > 0 )
-				? $this->get_local_stylesheet_url()
-				: $this->remote_url;
+			// Checked before the file: a rebuild that ends in between has the file ready by then.
+			$is_running = $this->rebuild_is_running();
+
+			clearstatcache( true, $local_path );
+
+			// If a usable local file exists, return its URL.
+			if ( file_exists( $local_path ) && filesize( $local_path ) > 0 ) {
+				return $this->get_local_stylesheet_url();
+			}
+
+			// While another request is rebuilding it, ask page caches not to store this page: they
+			// could otherwise keep the remote URL long after the local file is ready.
+			if ( $is_running && ! defined( 'DONOTCACHEPAGE' ) ) {
+				define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
+			}
+
+			// Fallback to the remote URL.
+			return $this->remote_url;
 		}
 
 		/**
@@ -418,6 +450,7 @@ if ( ! class_exists( 'WPTT_WebFont_Loader' ) ) {
 					// Download file to temporary location. download_url() defaults to a
 					// 300 second timeout, which would pin a PHP worker for minutes per
 					// font file if fonts.gstatic.com is unreachable.
+					$this->refresh_rebuild_lock();
 					$tmp_path = download_url( $url, 15 );
 
 					// Make sure there were no errors.
@@ -709,12 +742,38 @@ if ( ! class_exists( 'WPTT_WebFont_Loader' ) ) {
 		}
 
 		/**
+		 * Whether another request is rebuilding this stylesheet right now.
+		 *
+		 * @access protected
+		 * @return bool
+		 */
+		protected function rebuild_is_running() {
+			$locked_at = (int) get_site_option( $this->get_lock_key(), 0 );
+
+			return $locked_at && ( time() - $locked_at ) < self::REBUILD_ACTIVE_TIMEOUT;
+		}
+
+		/**
+		 * Show the other requests that this rebuild is still running. One that was killed, e.g.
+		 * by the time limit, stops doing so and their pages can be cached again.
+		 *
+		 * @access protected
+		 * @return void
+		 */
+		protected function refresh_rebuild_lock() {
+			if ( $this->has_rebuild_lock ) {
+				update_site_option( $this->get_lock_key(), time() );
+			}
+		}
+
+		/**
 		 * Release the rebuild lock.
 		 *
 		 * @access protected
 		 * @return void
 		 */
 		protected function release_rebuild_lock() {
+			$this->has_rebuild_lock = false;
 			delete_site_option( $this->get_lock_key() );
 		}
 
